@@ -1,7 +1,7 @@
-import type { TKey } from './en'
+import type { TKey } from '../en'
 
-// Spanish dictionary. Typed against `TKey`: a missing or extra key fails the build.
-export const es: Record<TKey, string> = {
+// Spanish. Checked against `TKey`: a missing or extra key fails the build.
+export default {
   // Navigation
   'nav.play': 'Jugar',
   'nav.online': 'En línea',
@@ -253,4 +253,4 @@ export const es: Record<TKey, string> = {
   'shop.background:photo-lagoon.blurb': 'Cian y arena sobre aguas turquesa.',
   'shop.animation:pieces.label': 'Piezas animadas',
   'shop.animation:pieces.blurb': 'Los caballos saltan, las torres corren, las damas golpean — cada jugada es un pequeño espectáculo. Los peones llevan casco.',
-}
+} satisfies Record<TKey, string>

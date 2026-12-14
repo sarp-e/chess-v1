@@ -81,7 +81,7 @@ export default function GameReviewPage() {
   return (
     <div className="flex flex-col lg:flex-row gap-6 p-4 lg:p-6 min-h-[calc(100vh-56px)]">
       {/* Board + eval bar */}
-      <div className="flex-1 flex items-center justify-center gap-3">
+      <div dir="ltr" className="flex-1 flex items-center justify-center gap-3">
         <EvalBar cp={currentEval} />
         <div className="flex flex-col items-center gap-2">
           <ChessBoard
@@ -138,7 +138,7 @@ export default function GameReviewPage() {
 
         {/* Move list */}
         <div className="bg-[var(--panel)] rounded-xl p-3 flex-1 overflow-hidden flex flex-col">
-          <div ref={moveListRef} className="overflow-y-auto space-y-0.5 flex-1 max-h-96">
+          <div ref={moveListRef} dir="ltr" className="overflow-y-auto space-y-0.5 flex-1 max-h-96">
             {pairs.map(({ moveNumber, whiteIdx, blackIdx }) => (
               <div key={moveNumber} className="flex gap-1 text-sm">
                 <span className="text-[var(--text-muted)] w-7 text-right shrink-0">{moveNumber}.</span>

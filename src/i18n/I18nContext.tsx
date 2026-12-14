@@ -1,7 +1,11 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { useSettings } from '../context/SettingsContext'
 import type { ShopItem } from '../data/shop'
-import { deviceLanguages, resolveLanguage, translate, type LangCode, type TKey, type TParams } from './index'
+import {
+  DEFAULT_LANGUAGE, LANGUAGES, deviceLanguages, isAvailable, isLoaded, loadLanguage, matchLanguage, resolveLanguage, translate,
+  type LangCode, type TKey, type TParams,
+} from './index'
+import { geoLanguage } from './geo'
 
 interface I18nValue {
   lang: LangCode
@@ -22,10 +26,31 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('languagechange', onChange)
   }, [])
 
-  const lang = resolveLanguage(settings.language, preferred)
+  // Location fallback: only for 'auto' when no browser language matches.
+  const [geoLang, setGeoLang] = useState<LangCode | null>(null)
+  const needsGeo = !isAvailable(settings.language) && !matchLanguage(preferred)
+  useEffect(() => {
+    if (!needsGeo) return
+    let cancelled = false
+    geoLanguage().then(l => { if (!cancelled) setGeoLang(l) })
+    return () => { cancelled = true }
+  }, [needsGeo])
+
+  const target = resolveLanguage(settings.language, preferred, needsGeo ? geoLang : null)
+
+  // Non-English dictionaries load lazily; render English until ready, then switch.
+  const [, setLoadedCount] = useState(0)
+  useEffect(() => {
+    if (isLoaded(target)) return
+    let cancelled = false
+    loadLanguage(target).then(() => { if (!cancelled) setLoadedCount(n => n + 1) })
+    return () => { cancelled = true }
+  }, [target])
+  const lang = isLoaded(target) ? target : DEFAULT_LANGUAGE
 
   useEffect(() => {
     document.documentElement.lang = lang
+    document.documentElement.dir = LANGUAGES[lang].rtl ? 'rtl' : 'ltr'
   }, [lang])
 
   const value = useMemo<I18nValue>(() => {

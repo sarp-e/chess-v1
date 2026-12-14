@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useProfile } from '../../context/ProfileContext'
 import { useWallet } from '../../context/WalletContext'
 import { useI18n } from '../../i18n/I18nContext'
-import { LANGUAGES, type LangCode } from '../../i18n'
+import { AVAILABLE_LANGUAGES, LANGUAGES, isAvailable, type LangCode } from '../../i18n'
 import { ANIMATED_PIECES_ITEM_ID, isFreeItem, shopItemFor, shopItemsOfType } from '../../data/shop'
 import type { BackgroundId, ColorTheme } from '../../types'
 
@@ -133,7 +133,7 @@ export default function Navbar() {
             {usernameOpen && (
               <>
                 <div className="fixed inset-0" onClick={() => setUsernameOpen(false)} />
-                <div className="absolute right-0 top-9 bg-[var(--panel)] border border-[var(--border)] rounded-lg p-4 w-64 shadow-xl">
+                <div className="absolute end-0 top-9 bg-[var(--panel)] border border-[var(--border)] rounded-lg p-4 w-64 shadow-xl">
                   <h3 className="text-[var(--text-primary)] font-medium mb-3 text-sm">{t('username.title')}</h3>
                   <input
                     type="text"
@@ -171,7 +171,7 @@ export default function Navbar() {
           {settingsOpen && (
             <>
               <div className="fixed inset-0" onClick={() => setSettingsOpen(false)} />
-              <div className="absolute right-0 top-9 bg-[var(--panel)] border border-[var(--border)] rounded-lg p-4 w-64 shadow-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+              <div className="absolute end-0 top-9 bg-[var(--panel)] border border-[var(--border)] rounded-lg p-4 w-64 shadow-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto">
                 <h3 className="text-[var(--text-primary)] font-medium mb-3 text-sm">{t('settings.title')}</h3>
 
                 <div className="space-y-4">
@@ -180,12 +180,12 @@ export default function Navbar() {
                     <label htmlFor="language-select" className="text-[var(--text-muted)] text-xs mb-1.5 block">{t('settings.language')}</label>
                     <select
                       id="language-select"
-                      value={settings.language}
+                      value={isAvailable(settings.language) ? settings.language : 'auto'}
                       onChange={e => updateSettings({ language: e.target.value as 'auto' | LangCode })}
                       className="w-full py-1 px-2 text-xs rounded bg-[var(--panel-alt)] text-[var(--text-secondary)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent)]"
                     >
                       <option value="auto">{t('settings.languageAuto')}</option>
-                      {(Object.keys(LANGUAGES) as LangCode[]).map(code => (
+                      {AVAILABLE_LANGUAGES.map(code => (
                         <option key={code} value={code}>{LANGUAGES[code].name}</option>
                       ))}
                     </select>

@@ -171,7 +171,7 @@ export default function GamePanel({
       {moveHistory.length > 0 && (
         <div className="bg-[var(--panel-alt)] rounded-lg p-3">
           <div className="text-[var(--text-muted)] text-xs mb-2">{t('game.moveHistory')}</div>
-          <div ref={moveListRef} className="max-h-40 overflow-y-auto space-y-0.5">
+          <div ref={moveListRef} dir="ltr" className="max-h-40 overflow-y-auto space-y-0.5">
             {pairs.map(({ moveNumber, white, black }) => (
               <div key={moveNumber} className="flex gap-2 text-sm">
                 <span className="text-[var(--text-muted)] w-6 text-right">{moveNumber}.</span>
