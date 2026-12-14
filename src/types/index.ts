@@ -1,3 +1,5 @@
+import type { LanguageSetting } from '../i18n'
+
 export type Difficulty = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 
 // 'assisted' allows hints and takebacks; 'regular' is standard play with neither.
@@ -60,6 +62,7 @@ export interface Settings {
   allowPremove: boolean
   background: BackgroundId
   animatedPieces: boolean
+  language: LanguageSetting
 }
 
 export interface Lesson {

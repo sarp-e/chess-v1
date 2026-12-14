@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
+import { useI18n } from '../i18n/I18nContext'
 import { useMatchmaking } from '../hooks/useMatchmaking'
 import { findWaitingGameByCode } from '../lib/gameCode'
 
@@ -9,9 +10,10 @@ export default function OnlineLobbyPage() {
   const navigate = useNavigate()
   const { user } = useAuth()
   const userId = user!.id
+  const { t } = useI18n()
   const [creatingGame, setCreatingGame] = useState(false)
   const [joinCode, setJoinCode] = useState('')
-  const [joinError, setJoinError] = useState<string | null>(null)
+  const [joinError, setJoinError] = useState(false)
   const [joining, setJoining] = useState(false)
 
   const { status: mmStatus, gameId: mmGameId, joinQueue, leaveQueue } = useMatchmaking(userId)
@@ -39,18 +41,18 @@ export default function OnlineLobbyPage() {
   const handleJoinWithCode = async (e: React.FormEvent) => {
     e.preventDefault()
     setJoining(true)
-    setJoinError(null)
+    setJoinError(false)
     const id = await findWaitingGameByCode(supabase, joinCode)
     setJoining(false)
     if (id) navigate(`/play/online/${id}`)
-    else setJoinError('Invalid or already used code')
+    else setJoinError(true)
   }
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[calc(100vh-56px)] gap-8 p-6">
       <div className="text-center">
-        <h1 className="text-3xl font-bold text-[var(--text-primary)] mb-2">Play Online</h1>
-        <p className="text-[var(--text-secondary)]">Challenge a friend or find a random opponent</p>
+        <h1 className="text-3xl font-bold text-[var(--text-primary)] mb-2">{t('lobby.title')}</h1>
+        <p className="text-[var(--text-secondary)]">{t('lobby.subtitle')}</p>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
@@ -61,9 +63,9 @@ export default function OnlineLobbyPage() {
           className="flex-1 flex flex-col items-center gap-2 bg-[var(--panel)] hover:bg-[var(--panel-alt)] border border-[var(--border)] rounded-xl p-6 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <span className="text-3xl">🔗</span>
-          <span className="text-[var(--text-primary)] font-semibold">Create Game</span>
-          <span className="text-[var(--text-muted)] text-xs text-center">Get an invite link to share with a friend</span>
-          {creatingGame && <span className="text-[var(--accent)] text-xs">Creating…</span>}
+          <span className="text-[var(--text-primary)] font-semibold">{t('lobby.createGame')}</span>
+          <span className="text-[var(--text-muted)] text-xs text-center">{t('lobby.createGameDesc')}</span>
+          {creatingGame && <span className="text-[var(--accent)] text-xs">{t('lobby.creating')}</span>}
         </button>
 
         {/* Random matchmaking */}
@@ -74,10 +76,10 @@ export default function OnlineLobbyPage() {
         >
           <span className="text-3xl">🎲</span>
           <span className="text-[var(--text-primary)] font-semibold">
-            {mmStatus === 'searching' ? 'Searching…' : 'Find Opponent'}
+            {mmStatus === 'searching' ? t('lobby.searching') : t('lobby.findOpponent')}
           </span>
           <span className="text-[var(--text-muted)] text-xs text-center">
-            {mmStatus === 'searching' ? 'Click to cancel' : 'Get paired with a random player'}
+            {mmStatus === 'searching' ? t('lobby.clickToCancel') : t('lobby.randomDesc')}
           </span>
           {mmStatus === 'searching' && (
             <span className="inline-block w-4 h-4 border-2 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
@@ -90,12 +92,12 @@ export default function OnlineLobbyPage() {
         onSubmit={handleJoinWithCode}
         className="fixed bottom-4 left-4 bg-[var(--panel)] border border-[var(--border)] rounded-xl p-3 space-y-2"
       >
-        <label htmlFor="join-code" className="block text-[var(--text-secondary)] text-xs">Join with code</label>
+        <label htmlFor="join-code" className="block text-[var(--text-secondary)] text-xs">{t('lobby.joinWithCode')}</label>
         <div className="flex gap-2">
           <input
             id="join-code"
             value={joinCode}
-            onChange={e => { setJoinCode(e.target.value); setJoinError(null) }}
+            onChange={e => { setJoinCode(e.target.value); setJoinError(false) }}
             maxLength={6}
             placeholder="ABC123"
             autoComplete="off"
@@ -106,10 +108,10 @@ export default function OnlineLobbyPage() {
             disabled={joining || !joinCode.trim()}
             className="px-3 py-1 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Join
+            {t('lobby.join')}
           </button>
         </div>
-        {joinError && <p className="text-[var(--danger)] text-xs">{joinError}</p>}
+        {joinError && <p className="text-[var(--danger)] text-xs">{t('lobby.invalidCode')}</p>}
       </form>
     </div>
   )

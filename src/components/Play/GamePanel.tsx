@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import type { GameStatus, CapturedPieces } from '../../hooks/useChessGame'
 import type { Bot, AssistLevel } from '../../types'
+import { useI18n } from '../../i18n/I18nContext'
 import { formatMoveHistory, getMaterialScore, pieceSymbol } from '../../utils/chess'
 
 type HintState = 'none' | 'loading' | 'ready'
@@ -23,21 +24,12 @@ interface GamePanelProps {
   canHint: boolean
 }
 
-const STATUS_MESSAGES: Record<GameStatus, string> = {
-  idle: 'Select a bot and start playing',
-  playing: 'Your turn',
-  thinking: 'Thinking…',
-  checkmate: 'Checkmate!',
-  stalemate: 'Stalemate — Draw',
-  draw: 'Draw',
-  resigned: 'You resigned',
-}
-
 export default function GamePanel({
   status, moveHistory, capturedPieces, selectedBot, isGameOver,
   onNewGame, onUndo, onFlip, onResign, canUndo,
   assistLevel, hintState, onShowHint, onShowAnswer, canHint,
 }: GamePanelProps) {
+  const { t } = useI18n()
   const assisted = assistLevel === 'assisted'
   const moveListRef = useRef<HTMLDivElement>(null)
   const [resignConfirming, setResignConfirming] = useState(false)
@@ -68,7 +60,7 @@ export default function GamePanel({
           ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
           : 'bg-[var(--panel-alt)] text-[var(--text-secondary)]'
       }`}>
-        {STATUS_MESSAGES[status]}
+        {t(`game.status.${status}`)}
         {status === 'thinking' && (
           <span className="ml-2 inline-flex gap-0.5">
             <span className="animate-bounce" style={{ animationDelay: '0ms' }}>.</span>
@@ -84,7 +76,7 @@ export default function GamePanel({
           onClick={onNewGame}
           className="flex-1 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium rounded-lg transition-colors"
         >
-          New Game
+          {t('game.newGame')}
         </button>
         {assisted && (
           <button
@@ -92,13 +84,14 @@ export default function GamePanel({
             disabled={!canUndo || isGameOver}
             className="flex-1 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] disabled:opacity-40 disabled:cursor-not-allowed text-[var(--text-primary)] text-sm font-medium rounded-lg transition-colors"
           >
-            Undo
+            {t('game.undo')}
           </button>
         )}
         <button
           onClick={onFlip}
           className="px-3 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-primary)] text-sm rounded-lg transition-colors"
-          title="Flip board"
+          title={t('game.flipBoard')}
+          aria-label={t('game.flipBoard')}
         >
           ⇅
         </button>
@@ -111,7 +104,7 @@ export default function GamePanel({
             onClick={onShowAnswer}
             className="w-full py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors"
           >
-            Show Answer
+            {t('game.showAnswer')}
           </button>
         ) : (
           <button
@@ -119,7 +112,7 @@ export default function GamePanel({
             disabled={!canHint || hintState === 'loading'}
             className="w-full py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] disabled:opacity-40 disabled:cursor-not-allowed text-[var(--text-secondary)] text-sm rounded-lg transition-colors"
           >
-            {hintState === 'loading' ? 'Thinking…' : 'Show Hint'}
+            {hintState === 'loading' ? t('game.status.thinking') : t('game.showHint')}
           </button>
         )
       )}
@@ -128,19 +121,19 @@ export default function GamePanel({
       {status === 'playing' && (
         resignConfirming ? (
           <div className="bg-[var(--panel-alt)] rounded-lg p-3 space-y-2">
-            <p className="text-[var(--text-primary)] text-sm text-center">Are you sure you want to resign?</p>
+            <p className="text-[var(--text-primary)] text-sm text-center">{t('game.resignConfirm')}</p>
             <div className="flex gap-2">
               <button
                 onClick={() => { onResign(); setResignConfirming(false) }}
                 className="flex-1 py-1.5 bg-[var(--danger)] hover:opacity-90 text-white text-sm rounded-lg transition-colors"
               >
-                Yes, resign
+                {t('game.resignYes')}
               </button>
               <button
                 onClick={() => setResignConfirming(false)}
                 className="flex-1 py-1.5 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors"
               >
-                Cancel
+                {t('game.cancel')}
               </button>
             </div>
           </div>
@@ -149,7 +142,7 @@ export default function GamePanel({
             onClick={() => setResignConfirming(true)}
             className="w-full py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--danger)] text-sm font-medium rounded-lg transition-colors"
           >
-            Resign
+            {t('game.resign')}
           </button>
         )
       )}
@@ -158,14 +151,14 @@ export default function GamePanel({
       {(capturedPieces.w.length > 0 || capturedPieces.b.length > 0) && (
         <div className="bg-[var(--panel-alt)] rounded-lg p-3 space-y-1.5">
           <div className="flex items-center gap-1 flex-wrap">
-            <span className="text-[var(--text-muted)] text-xs w-14">You took:</span>
+            <span className="text-[var(--text-muted)] text-xs w-24 shrink-0">{t('game.youTook')}</span>
             <span className="text-[var(--text-primary)] text-sm">
               {capturedPieces.w.map(p => pieceSymbol(p)).join(' ')}
             </span>
             {score > 0 && <span className="text-[var(--success)] text-xs ml-auto">+{score}</span>}
           </div>
           <div className="flex items-center gap-1 flex-wrap">
-            <span className="text-[var(--text-muted)] text-xs w-14">Bot took:</span>
+            <span className="text-[var(--text-muted)] text-xs w-24 shrink-0">{t('game.botTook')}</span>
             <span className="text-[var(--text-primary)] text-sm">
               {capturedPieces.b.map(p => pieceSymbol(p)).join(' ')}
             </span>
@@ -177,7 +170,7 @@ export default function GamePanel({
       {/* Move history */}
       {moveHistory.length > 0 && (
         <div className="bg-[var(--panel-alt)] rounded-lg p-3">
-          <div className="text-[var(--text-muted)] text-xs mb-2">Move History</div>
+          <div className="text-[var(--text-muted)] text-xs mb-2">{t('game.moveHistory')}</div>
           <div ref={moveListRef} className="max-h-40 overflow-y-auto space-y-0.5">
             {pairs.map(({ moveNumber, white, black }) => (
               <div key={moveNumber} className="flex gap-2 text-sm">

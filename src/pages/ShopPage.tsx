@@ -4,6 +4,8 @@ import { useWallet } from '../context/WalletContext'
 import { useAuth } from '../context/AuthContext'
 import { useSettings } from '../context/SettingsContext'
 import { shopItemsOfType, type ShopItem } from '../data/shop'
+import { useI18n } from '../i18n/I18nContext'
+import type { TKey, TParams } from '../i18n'
 import {
   addCustomBackground,
   deleteCustomBackground,
@@ -65,27 +67,28 @@ function ItemCard({
   onBuy: (item: ShopItem) => void
   onEquip: (item: ShopItem) => void
 }) {
+  const { t, shopText } = useI18n()
   const canAfford = balance >= item.price
   return (
     <div className="bg-[var(--panel)] border border-[var(--border)] rounded-xl p-3 flex flex-col gap-2">
       <Preview item={item} />
       <div>
-        <div className="text-[var(--text-primary)] text-sm font-medium">{item.label}</div>
-        <div className="text-[var(--text-muted)] text-xs">{item.blurb}</div>
+        <div className="text-[var(--text-primary)] text-sm font-medium">{shopText(item, 'label')}</div>
+        <div className="text-[var(--text-muted)] text-xs">{shopText(item, 'blurb')}</div>
       </div>
       {active ? (
         <button
           disabled
           className="mt-auto py-1.5 text-xs font-medium rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]"
         >
-          Equipped
+          {t('shop.equipped')}
         </button>
       ) : owned ? (
         <button
           onClick={() => onEquip(item)}
           className="mt-auto py-1.5 text-xs font-medium rounded-lg bg-[var(--panel-alt)] text-[var(--text-primary)] hover:bg-[var(--border)] transition-colors"
         >
-          Equip
+          {t('shop.equip')}
         </button>
       ) : (
         <button
@@ -93,7 +96,7 @@ function ItemCard({
           disabled={!signedIn || !canAfford}
           className="mt-auto py-1.5 text-xs font-medium rounded-lg bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] transition-colors disabled:opacity-50"
         >
-          {!signedIn ? 'Sign in to buy' : canAfford ? `Buy · ${item.price} 🪙` : `${item.price} 🪙 — not enough`}
+          {!signedIn ? t('shop.signInToBuy') : canAfford ? t('shop.buy', { price: item.price }) : t('shop.notEnough', { price: item.price })}
         </button>
       )}
     </div>
@@ -104,7 +107,9 @@ export default function ShopPage() {
   const { tokens, tokensLabel, isUnlocked, unlockItem, chargeCustomBackground } = useWallet()
   const { user } = useAuth()
   const { settings, updateSettings } = useSettings()
-  const [message, setMessage] = useState<string | null>(null)
+  const { t, shopText } = useI18n()
+  // Stored as key + params so an open message re-renders in the new language.
+  const [message, setMessage] = useState<{ key: TKey; params?: TParams } | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
   const [customs, setCustoms] = useState<CustomBackground[]>([])
@@ -127,7 +132,7 @@ export default function ShopPage() {
     if (ok) {
       equip(item)
     } else {
-      setMessage(`Couldn't buy ${item.label} — you have ${tokens} 🪙, it costs ${item.price}.`)
+      setMessage({ key: 'shop.err.couldntBuy', params: { item: shopText(item, 'label'), tokens, price: item.price } })
     }
   }
 
@@ -143,11 +148,11 @@ export default function ShopPage() {
     const file = files[0]
     const err = isAllowedImage(file)
     if (err) {
-      setMessage(err)
+      setMessage({ key: err === 'notImage' ? 'shop.err.notImage' : 'shop.err.tooLarge' })
       return
     }
     if (!signedIn) {
-      setMessage('Sign in to buy custom backgrounds.')
+      setMessage({ key: 'shop.err.signInCustom' })
       return
     }
     setMessage(null)
@@ -157,13 +162,13 @@ export default function ShopPage() {
     try {
       record = await addCustomBackground(file)
     } catch {
-      setMessage("Couldn't save this image on this device — no tokens were charged.")
+      setMessage({ key: 'shop.err.saveFailed' })
       return
     }
     const charged = await chargeCustomBackground()
     if (!charged) {
       await deleteCustomBackground(record.id)
-      setMessage(`Couldn't charge 40 🪙 for this upload — you have ${tokens} 🪙.`)
+      setMessage({ key: 'shop.err.chargeFailed', params: { tokens } })
       return
     }
     await refreshCustoms()
@@ -177,22 +182,22 @@ export default function ShopPage() {
   }
 
   const sections: { type: ShopItem['type']; title: string }[] = [
-    { type: 'background', title: 'Backgrounds' },
-    { type: 'colorTheme', title: 'Board Themes' },
-    { type: 'pieceSet', title: 'Piece Sets' },
-    { type: 'animation', title: 'Animations' },
+    { type: 'background', title: t('shop.tab.background') },
+    { type: 'colorTheme', title: t('shop.tab.colorTheme') },
+    { type: 'pieceSet', title: t('shop.tab.pieceSet') },
+    { type: 'animation', title: t('shop.tab.animation') },
   ]
   const [activeType, setActiveType] = useState<ShopItem['type']>(sections[0].type)
 
   return (
     <div className="max-w-4xl mx-auto p-4 lg:p-6">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-[var(--text-primary)] text-xl font-bold">Shop</h1>
+        <h1 className="text-[var(--text-primary)] text-xl font-bold">{t('shop.title')}</h1>
         {signedIn ? (
-          <span className="text-[var(--text-secondary)] text-sm font-medium">🪙 {tokensLabel} tokens</span>
+          <span className="text-[var(--text-secondary)] text-sm font-medium">{t('shop.tokens', { n: tokensLabel })}</span>
         ) : (
           <Link to="/login" className="text-[var(--accent)] text-sm font-medium">
-            Sign in to earn &amp; spend →
+            {t('shop.signInToEarn')}
           </Link>
         )}
       </div>
@@ -216,7 +221,7 @@ export default function ShopPage() {
       </div>
 
       {message && (
-        <div className="mb-4 text-[var(--danger)] text-sm bg-[var(--danger-soft)] rounded-lg px-3 py-2">{message}</div>
+        <div className="mb-4 text-[var(--danger)] text-sm bg-[var(--danger-soft)] rounded-lg px-3 py-2">{t(message.key, message.params)}</div>
       )}
 
       {sections.filter(section => section.type === activeType).map(section => (
@@ -247,7 +252,7 @@ export default function ShopPage() {
 
           {section.type === 'background' && (
             <div className="mt-4">
-              <h3 className="text-[var(--text-secondary)] text-sm font-medium mb-2">Your Images</h3>
+              <h3 className="text-[var(--text-secondary)] text-sm font-medium mb-2">{t('shop.yourImages')}</h3>
               <div
                 onDragOver={e => {
                   e.preventDefault()
@@ -266,7 +271,7 @@ export default function ShopPage() {
                     : 'border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--text-muted)]'
                 }`}
               >
-                Drop an image here, or click to choose one. Stored on this device only · max 4&nbsp;MB · 40&nbsp;🪙 per image.
+                {t('shop.dropImage')}
               </div>
               <input
                 ref={fileRef}
@@ -298,8 +303,7 @@ export default function ShopPage() {
       ))}
 
       <p className="text-[var(--text-muted)] text-xs">
-        Win games against bots or online opponents to earn tokens. Purchases are saved to your account; switching between
-        things you already own is always free.
+        {t('shop.footer')}
       </p>
     </div>
   )
@@ -316,6 +320,7 @@ function CustomCard({
   onEquip: () => void
   onRemove: () => void
 }) {
+  const { t } = useI18n()
   const [url] = useState(() => URL.createObjectURL(record.blob))
   useEffect(() => () => URL.revokeObjectURL(url), [url])
 
@@ -332,13 +337,13 @@ function CustomCard({
           disabled={active}
           className="flex-1 py-1.5 text-xs font-medium rounded-lg bg-[var(--panel-alt)] text-[var(--text-primary)] hover:bg-[var(--border)] transition-colors disabled:bg-[var(--accent-soft)] disabled:text-[var(--accent)]"
         >
-          {active ? 'Equipped' : 'Equip'}
+          {active ? t('shop.equipped') : t('shop.equip')}
         </button>
         <button
           onClick={onRemove}
           className="py-1.5 px-2 text-xs font-medium rounded-lg text-[var(--danger)] hover:bg-[var(--danger-soft)] transition-colors"
         >
-          Delete
+          {t('shop.delete')}
         </button>
       </div>
     </div>

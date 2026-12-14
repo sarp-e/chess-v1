@@ -4,6 +4,7 @@ import { LESSONS } from '../data/lessons'
 import type { PieceRenderObject } from 'react-chessboard'
 import type { Lesson, LessonSection, Settings } from '../types'
 import { useSettings } from '../context/SettingsContext'
+import { useI18n } from '../i18n/I18nContext'
 import { modernPieces } from '../components/Board/pieceSets/modernPieces'
 import { outlinedPieces } from '../components/Board/pieceSets/outlinedPieces'
 import { sculptedPieces } from '../components/Board/pieceSets/sculptedPieces'
@@ -21,13 +22,6 @@ const PIECE_SETS: Record<Exclude<Settings['pieceSet'], 'cburnett'>, PieceRenderO
   line: linePieces,
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
-  fundamentals: 'Fundamentals',
-  opening: 'Openings',
-  endgame: 'Endgames',
-  tactics: 'Tactics',
-}
-
 const CATEGORY_COLORS: Record<string, string> = {
   fundamentals: 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--border)]',
   opening:      'bg-[var(--success-soft)] text-[var(--success)] border-[var(--border)]',
@@ -37,6 +31,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 export default function LearnPage() {
   const { settings } = useSettings()
+  const { t } = useI18n()
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
   const [sectionIndex, setSectionIndex] = useState(0)
 
@@ -53,18 +48,18 @@ export default function LearnPage() {
           onClick={() => { setSelectedLesson(null); setSectionIndex(0) }}
           className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-sm mb-4 flex items-center gap-1 transition-colors"
         >
-          ← Back to Lessons
+          {t('learn.backToLessons')}
         </button>
 
         {/* Lesson header */}
         <div className="mb-6">
           <span className={`text-xs px-2 py-1 rounded border capitalize ${CATEGORY_COLORS[selectedLesson.category]}`}>
-            {CATEGORY_LABELS[selectedLesson.category]}
+            {t(`learn.category.${selectedLesson.category}`)}
           </span>
           <h1 className="text-[var(--text-primary)] text-2xl font-bold mt-2">{selectedLesson.title}</h1>
           <div className="flex items-center gap-3 mt-1">
             <span className="text-[var(--warning)] text-sm">{'★'.repeat(selectedLesson.difficulty)}{'☆'.repeat(3 - selectedLesson.difficulty)}</span>
-            <span className="text-[var(--text-muted)] text-xs">{selectedLesson.sections.length} sections</span>
+            <span className="text-[var(--text-muted)] text-xs">{t('learn.sections', { n: selectedLesson.sections.length })}</span>
           </div>
         </div>
 
@@ -116,7 +111,7 @@ export default function LearnPage() {
             disabled={sectionIndex === 0}
             className="px-4 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] disabled:opacity-40 disabled:cursor-not-allowed text-[var(--text-primary)] text-sm rounded-lg transition-colors"
           >
-            ← Previous
+            {t('learn.previous')}
           </button>
 
           {isLast ? (
@@ -124,14 +119,14 @@ export default function LearnPage() {
               onClick={() => { setSelectedLesson(null); setSectionIndex(0) }}
               className="px-4 py-2 bg-[var(--success)] hover:opacity-90 text-white text-sm font-medium rounded-lg transition-colors"
             >
-              Complete ✓
+              {t('learn.complete')}
             </button>
           ) : (
             <button
               onClick={() => setSectionIndex(i => i + 1)}
               className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm rounded-lg transition-colors"
             >
-              Next →
+              {t('learn.next')}
             </button>
           )}
         </div>
@@ -141,8 +136,8 @@ export default function LearnPage() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 lg:p-6">
-      <h1 className="text-[var(--text-primary)] text-2xl font-bold mb-1">Learn Chess</h1>
-      <p className="text-[var(--text-secondary)] text-sm mb-6">Study openings, endgames, tactics, and fundamentals.</p>
+      <h1 className="text-[var(--text-primary)] text-2xl font-bold mb-1">{t('learn.title')}</h1>
+      <p className="text-[var(--text-secondary)] text-sm mb-6">{t('learn.subtitle')}</p>
 
       {categories.map(cat => {
         const lessons = LESSONS.filter(l => l.category === cat)
@@ -150,7 +145,7 @@ export default function LearnPage() {
         return (
           <div key={cat} className="mb-8">
             <h2 className="text-[var(--text-secondary)] font-semibold text-sm uppercase tracking-wider mb-3">
-              {CATEGORY_LABELS[cat]}
+              {t(`learn.category.${cat}`)}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {lessons.map(lesson => (
@@ -161,7 +156,7 @@ export default function LearnPage() {
                 >
                   <div className="flex items-start justify-between mb-2">
                     <span className={`text-xs px-2 py-0.5 rounded border capitalize ${CATEGORY_COLORS[cat]}`}>
-                      {CATEGORY_LABELS[cat]}
+                      {t(`learn.category.${cat}`)}
                     </span>
                     <span className="text-[var(--warning)] text-xs">
                       {'★'.repeat(lesson.difficulty)}{'☆'.repeat(3 - lesson.difficulty)}
@@ -171,7 +166,7 @@ export default function LearnPage() {
                     {lesson.title}
                   </h3>
                   <p className="text-[var(--text-muted)] text-xs mt-1 leading-relaxed">{lesson.description}</p>
-                  <p className="text-[var(--text-muted)] text-xs mt-2">{lesson.sections.length} sections</p>
+                  <p className="text-[var(--text-muted)] text-xs mt-2">{t('learn.sections', { n: lesson.sections.length })}</p>
                 </button>
               ))}
             </div>

@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { useI18n } from '../i18n/I18nContext'
 
 export default function LoginPage() {
   const { signIn, signUp } = useAuth()
+  const { t } = useI18n()
   const navigate = useNavigate()
   const location = useLocation()
   const from = (location.state as { from?: Location })?.from?.pathname ?? '/play/online'
@@ -12,13 +14,13 @@ export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [confirmMessage, setConfirmMessage] = useState<string | null>(null)
+  const [confirmMessage, setConfirmMessage] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
-    setConfirmMessage(null)
+    setConfirmMessage(false)
     setSubmitting(true)
 
     if (mode === 'signIn') {
@@ -30,7 +32,7 @@ export default function LoginPage() {
       const { error, needsEmailConfirm } = await signUp(email, password)
       setSubmitting(false)
       if (error) setError(error)
-      else if (needsEmailConfirm) setConfirmMessage('Check your email to confirm your account, then sign in.')
+      else if (needsEmailConfirm) setConfirmMessage(true)
       else navigate(from, { replace: true })
     }
   }
@@ -42,7 +44,7 @@ export default function LoginPage() {
         className="w-full max-w-sm bg-[var(--panel)] border border-[var(--border)] rounded-xl p-6 space-y-4"
       >
         <h1 className="text-xl font-bold text-[var(--text-primary)] text-center">
-          {mode === 'signIn' ? 'Sign In' : 'Create Account'}
+          {mode === 'signIn' ? t('auth.signInTitle') : t('auth.createAccount')}
         </h1>
 
         <div className="space-y-3">
@@ -50,7 +52,7 @@ export default function LoginPage() {
             type="email"
             required
             autoComplete="email"
-            placeholder="Email"
+            placeholder={t('auth.email')}
             value={email}
             onChange={e => setEmail(e.target.value)}
             className="w-full px-3 py-2 bg-[var(--panel-alt)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent)]"
@@ -60,7 +62,7 @@ export default function LoginPage() {
             required
             minLength={6}
             autoComplete={mode === 'signIn' ? 'current-password' : 'new-password'}
-            placeholder="Password"
+            placeholder={t('auth.password')}
             value={password}
             onChange={e => setPassword(e.target.value)}
             className="w-full px-3 py-2 bg-[var(--panel-alt)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent)]"
@@ -68,22 +70,22 @@ export default function LoginPage() {
         </div>
 
         {error && <p className="text-[var(--danger)] text-sm">{error}</p>}
-        {confirmMessage && <p className="text-[var(--success)] text-sm">{confirmMessage}</p>}
+        {confirmMessage && <p className="text-[var(--success)] text-sm">{t('auth.checkEmail')}</p>}
 
         <button
           type="submit"
           disabled={submitting}
           className="w-full py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium rounded-lg transition-colors disabled:opacity-50"
         >
-          {submitting ? 'Please wait…' : mode === 'signIn' ? 'Sign In' : 'Sign Up'}
+          {submitting ? t('auth.pleaseWait') : mode === 'signIn' ? t('auth.signInTitle') : t('auth.signUpButton')}
         </button>
 
         <button
           type="button"
-          onClick={() => { setMode(m => m === 'signIn' ? 'signUp' : 'signIn'); setError(null); setConfirmMessage(null) }}
+          onClick={() => { setMode(m => m === 'signIn' ? 'signUp' : 'signIn'); setError(null); setConfirmMessage(false) }}
           className="w-full text-[var(--text-secondary)] text-sm hover:text-[var(--text-primary)] transition-colors"
         >
-          {mode === 'signIn' ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
+          {mode === 'signIn' ? t('auth.noAccount') : t('auth.haveAccount')}
         </button>
       </form>
     </div>

@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import { SettingsProvider } from './context/SettingsContext'
+import { I18nProvider, useI18n } from './i18n/I18nContext'
 import { AuthProvider } from './context/AuthContext'
 import { ProfileProvider } from './context/ProfileContext'
 import { WalletProvider } from './context/WalletContext'
@@ -22,9 +23,10 @@ import { DEMO_MODE } from './lib/demo'
 // instead of the lobby/game pages so neither mounts (and neither touches
 // Supabase, which has no env vars configured on preview deploys).
 function OnlineDisabledNotice() {
+  const { t } = useI18n()
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-56px)] p-6 text-center">
-      <p className="text-[var(--text-secondary)]">Online play isn&apos;t available on the test site.</p>
+      <p className="text-[var(--text-secondary)]">{t('demo.onlineUnavailable')}</p>
     </div>
   )
 }
@@ -32,6 +34,7 @@ function OnlineDisabledNotice() {
 export default function App() {
   return (
     <SettingsProvider>
+      <I18nProvider>
       <AuthProvider>
         <ProfileProvider>
           <WalletProvider>
@@ -63,6 +66,7 @@ export default function App() {
           </WalletProvider>
         </ProfileProvider>
       </AuthProvider>
+      </I18nProvider>
       <Analytics />
     </SettingsProvider>
   )

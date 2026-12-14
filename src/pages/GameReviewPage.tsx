@@ -2,12 +2,13 @@ import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useGameReview, type MoveClass, type ReviewMove } from '../hooks/useGameReview'
 import ChessBoard from '../components/Board/ChessBoard'
+import { useI18n } from '../i18n/I18nContext'
 
-const CLASS_DOT: Record<MoveClass, { dot: string; label: string }> = {
-  best:       { dot: 'bg-[var(--success)]',  label: 'Best' },
-  inaccuracy: { dot: 'bg-[var(--warning)]',  label: 'Inaccuracy' },
-  mistake:    { dot: 'bg-orange-400',         label: 'Mistake' },
-  blunder:    { dot: 'bg-[var(--danger)]',    label: 'Blunder' },
+const CLASS_DOT: Record<MoveClass, { dot: string }> = {
+  best:       { dot: 'bg-[var(--success)]' },
+  inaccuracy: { dot: 'bg-[var(--warning)]' },
+  mistake:    { dot: 'bg-orange-400' },
+  blunder:    { dot: 'bg-[var(--danger)]' },
 }
 
 function formatEval(cp: number | null): string {
@@ -32,6 +33,7 @@ function EvalBar({ cp }: { cp: number | null }) {
 }
 
 export default function GameReviewPage() {
+  const { t } = useI18n()
   const location = useLocation()
   const navigate = useNavigate()
   const uciMoves: string[] = (location.state as { uciMoves?: string[] })?.uciMoves ?? []
@@ -61,8 +63,8 @@ export default function GameReviewPage() {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-56px)]">
         <div className="text-center space-y-3">
-          <p className="text-[var(--text-secondary)]">No game to review.</p>
-          <button onClick={() => navigate(-1)} className="text-[var(--accent)] underline text-sm">Go back</button>
+          <p className="text-[var(--text-secondary)]">{t('review.noGame')}</p>
+          <button onClick={() => navigate(-1)} className="text-[var(--accent)] underline text-sm">{t('review.goBack')}</button>
         </div>
       </div>
     )
@@ -99,7 +101,7 @@ export default function GameReviewPage() {
             <button onClick={next} className="px-4 py-1.5 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors">▶</button>
             <button onClick={() => goTo(fens.length - 1)} className="px-3 py-1.5 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors">⏭</button>
           </div>
-          <p className="text-[var(--text-muted)] text-xs">← → arrow keys to navigate</p>
+          <p className="text-[var(--text-muted)] text-xs">{t('review.arrowKeys')}</p>
         </div>
       </div>
 
@@ -111,7 +113,7 @@ export default function GameReviewPage() {
           <div className="flex items-center justify-between mb-1">
             <span className="text-[var(--text-primary)] font-semibold text-lg">{formatEval(currentEval)}</span>
             <span className="text-[var(--text-muted)] text-xs">
-              {evaluating ? `Analyzing… ${progress}%` : 'Analysis complete'}
+              {evaluating ? t('review.analyzing', { n: progress }) : t('review.analysisComplete')}
             </span>
           </div>
           {evaluating && (
@@ -126,10 +128,10 @@ export default function GameReviewPage() {
 
         {/* Legend */}
         <div className="flex gap-3 flex-wrap">
-          {(Object.entries(CLASS_DOT) as [MoveClass, typeof CLASS_DOT[MoveClass]][]).map(([cls, { dot, label }]) => (
+          {(Object.entries(CLASS_DOT) as [MoveClass, typeof CLASS_DOT[MoveClass]][]).map(([cls, { dot }]) => (
             <div key={cls} className="flex items-center gap-1.5">
               <span className={`w-2.5 h-2.5 rounded-full ${dot}`} />
-              <span className="text-[var(--text-muted)] text-xs">{label}</span>
+              <span className="text-[var(--text-muted)] text-xs">{t(`review.${cls}`)}</span>
             </div>
           ))}
         </div>
@@ -154,7 +156,7 @@ export default function GameReviewPage() {
           onClick={() => navigate(-1)}
           className="w-full py-2.5 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] font-medium rounded-lg transition-colors"
         >
-          Back to game
+          {t('review.backToGame')}
         </button>
       </div>
     </div>

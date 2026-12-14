@@ -38,9 +38,9 @@ function tx<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequ
   )
 }
 
-export function isAllowedImage(file: File): string | null {
-  if (!file.type.startsWith('image/')) return 'That file is not an image.'
-  if (file.size > MAX_BYTES) return 'Image is larger than 4 MB.'
+export function isAllowedImage(file: File): 'notImage' | 'tooLarge' | null {
+  if (!file.type.startsWith('image/')) return 'notImage'
+  if (file.size > MAX_BYTES) return 'tooLarge'
   return null
 }
 

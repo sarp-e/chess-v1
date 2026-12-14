@@ -9,11 +9,13 @@ import BotSelector from '../components/Play/BotSelector'
 import { useChessGame } from '../hooks/useChessGame'
 import { useStockfish } from '../hooks/useStockfish'
 import { useWallet } from '../context/WalletContext'
+import { useI18n } from '../i18n/I18nContext'
 
 const HINT_DEPTH = 15
 
 export default function PlayPage() {
   const navigate = useNavigate()
+  const { t } = useI18n()
   const [selectedBot, setSelectedBot] = useState<Bot>(BOTS[2]) // Coach Remy default
   const [pendingBot, setPendingBot] = useState<Bot>(BOTS[2])
   const [assistLevel, setAssistLevel] = useState<AssistLevel>('assisted')
@@ -169,7 +171,7 @@ export default function PlayPage() {
       <div className="w-full lg:w-72 xl:w-80 flex flex-col gap-4">
         {showBotSelect ? (
           <div className="bg-[var(--panel)] rounded-xl p-4 space-y-4">
-            <h2 className="text-[var(--text-primary)] font-semibold">Choose your opponent</h2>
+            <h2 className="text-[var(--text-primary)] font-semibold">{t('play.chooseOpponent')}</h2>
             <BotSelector selectedBot={pendingBot} onSelect={setPendingBot} />
             <div className="bg-[var(--panel-alt)] rounded-lg p-3">
               <div className="flex items-center gap-2 mb-1">
@@ -184,7 +186,7 @@ export default function PlayPage() {
             </div>
 
             <div>
-              <label className="text-[var(--text-muted)] text-xs mb-1.5 block">Play As</label>
+              <label className="text-[var(--text-muted)] text-xs mb-1.5 block">{t('play.playAs')}</label>
               <div className="grid grid-cols-3 gap-2">
                 {(['white', 'random', 'black'] as const).map(c => (
                   <button
@@ -197,14 +199,14 @@ export default function PlayPage() {
                     }`}
                   >
                     <div className="text-lg leading-none">{c === 'white' ? '♔' : c === 'black' ? '♚' : '🎲'}</div>
-                    <div className="text-[var(--text-primary)] text-xs font-medium mt-1 capitalize">{c}</div>
+                    <div className="text-[var(--text-primary)] text-xs font-medium mt-1">{t(`play.${c}`)}</div>
                   </button>
                 ))}
               </div>
             </div>
 
             <div>
-              <label className="text-[var(--text-muted)] text-xs mb-1.5 block">Play Style</label>
+              <label className="text-[var(--text-muted)] text-xs mb-1.5 block">{t('play.playStyle')}</label>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => setPendingAssistLevel('assisted')}
@@ -214,8 +216,8 @@ export default function PlayPage() {
                       : 'border-[var(--border)] hover:border-[var(--text-muted)] bg-[var(--panel-alt)]'
                   }`}
                 >
-                  <div className="text-[var(--text-primary)] text-sm font-medium">Assisted</div>
-                  <div className="text-[var(--text-muted)] text-xs">Hints &amp; takebacks</div>
+                  <div className="text-[var(--text-primary)] text-sm font-medium">{t('play.assisted')}</div>
+                  <div className="text-[var(--text-muted)] text-xs">{t('play.assistedDesc')}</div>
                 </button>
                 <button
                   onClick={() => setPendingAssistLevel('regular')}
@@ -225,8 +227,8 @@ export default function PlayPage() {
                       : 'border-[var(--border)] hover:border-[var(--text-muted)] bg-[var(--panel-alt)]'
                   }`}
                 >
-                  <div className="text-[var(--text-primary)] text-sm font-medium">Regular</div>
-                  <div className="text-[var(--text-muted)] text-xs">No assists</div>
+                  <div className="text-[var(--text-primary)] text-sm font-medium">{t('play.regular')}</div>
+                  <div className="text-[var(--text-muted)] text-xs">{t('play.regularDesc')}</div>
                 </button>
               </div>
             </div>
@@ -235,7 +237,7 @@ export default function PlayPage() {
               onClick={handleNewGame}
               className="w-full py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium rounded-lg transition-colors"
             >
-              {pendingColor === 'random' ? 'Play as Random' : pendingColor === 'white' ? 'Play as White' : 'Play as Black'}
+              {pendingColor === 'random' ? t('play.playAsRandom') : pendingColor === 'white' ? t('play.playAsWhite') : t('play.playAsBlack')}
             </button>
           </div>
         ) : (
@@ -262,7 +264,7 @@ export default function PlayPage() {
               <div className="flex flex-col gap-2">
                 {tokensEarned !== null && (
                   <div className="text-center text-sm text-[var(--accent)] font-medium">
-                    +{tokensEarned} 🪙 tokens earned!
+                    {t('play.tokensEarned', { n: tokensEarned })}
                   </div>
                 )}
                 <button
@@ -276,13 +278,13 @@ export default function PlayPage() {
                   }}
                   className="w-full py-2.5 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-primary)] font-medium rounded-lg transition-colors"
                 >
-                  Review Game
+                  {t('play.reviewGame')}
                 </button>
                 <button
                   onClick={() => setShowBotSelect(true)}
                   className="w-full py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium rounded-lg transition-colors"
                 >
-                  Play Again
+                  {t('play.playAgain')}
                 </button>
               </div>
             )}
