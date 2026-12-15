@@ -17,6 +17,16 @@ interface I18nValue {
   dataText: (key: string, fallback: string) => string
 }
 
+// A run of chess notation: optional move numbers (`1.`, `1...`), SAN moves
+// (`Nf3`, `exd5`, `Qxf7#`, `e8=Q`, `O-O-O`), `e5-e6` ranges, and bare squares (`f7`),
+// separated by single spaces. Latin-letter boundaries keep it out of ordinary words.
+const MOVE = String.raw`(?:O-O(?:-O)?|[KQRBN]?[a-h]?x?[a-h][1-8](?:-[a-h][1-8])?(?:=[QRBN])?)[+#]?`
+const ITEM = String.raw`(?:\d+\.{1,3} ?)?${MOVE}`
+const NOTATION = new RegExp(String.raw`(?<![A-Za-z0-9])${ITEM}(?: ${ITEM})*(?![A-Za-z0-9])`, 'g')
+
+// In RTL text the bidi algorithm reorders notation; isolate each run as LTR (LRI ... PDI).
+const isolateNotation = (text: string) => text.replace(NOTATION, '\u2066$&\u2069')
+
 const I18nContext = createContext<I18nValue | null>(null)
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
@@ -66,7 +76,8 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     }
     const dataText: I18nValue['dataText'] = (key, fallback) => {
       const text = translate(lang, key as TKey)
-      return text === key ? fallback : text
+      const out = text === key ? fallback : text
+      return LANGUAGES[lang].rtl ? isolateNotation(out) : out
     }
     return { lang, t, shopText, dataText }
   }, [lang])
