@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analysis cem',
   'review.backToGame': 'Game ah kîl',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Chess cawnpiak',
   'learn.subtitle': 'Opening, endgame, tactic le fundamental cawn.',
   'learn.category.fundamentals': 'Fundamental',
@@ -388,7 +388,7 @@ export default {
   'puzzle.theme.skewer': 'Skewer',
 
   // Puzzles (stable ids — see src/data/puzzles.ts)
-  'puzzle.p001.title': 'Back Rank Finish',
+  'puzzle.p001.title': 'Back Rank Cem',
   'puzzle.p002.title': 'Queen a ṭhial',
   'puzzle.p003.title': 'Corner Trap',
   'puzzle.p004.title': 'Rook in Checkmate a pe',
@@ -401,7 +401,7 @@ export default {
   'puzzle.p011.title': 'Smothered Threat',
   'puzzle.p012.title': 'Bishop in a ṭhen',
   'puzzle.p013.title': 'Discovered Attack',
-  'puzzle.p014.title': 'Double Check',
+  'puzzle.p014.title': 'Check Pahnih',
   'puzzle.p015.title': 'Back Rank Sweep',
   'puzzle.p016.title': 'Pawn Promotion Threat',
   'puzzle.p017.title': 'Queen Sacrifice',

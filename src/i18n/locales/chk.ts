@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analysis a mwo',
   'review.backToGame': 'Liwini ngeni game',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Káé Chess',
   'learn.subtitle': 'Káé openings, endgames, tactics, me fundamentals.',
   'learn.category.fundamentals': 'Fundamentals',
@@ -185,7 +185,7 @@ export default {
   'learn.category.endgame': 'Endgames',
   'learn.category.tactics': 'Tactics',
   'learn.backToLessons': '← Liwini ngeni Lessons',
-  'learn.sections': '{n} sections',
+  'learn.sections': '{n} section',
   'learn.previous': '← Mwo',
   'learn.complete': 'Mwo ✓',
   'learn.next': 'Tou →',
@@ -401,7 +401,7 @@ export default {
   'puzzle.p011.title': 'Smothered Oput',
   'puzzle.p012.title': 'Bishop a Kut',
   'puzzle.p013.title': 'Discovered Attack',
-  'puzzle.p014.title': 'Double Check',
+  'puzzle.p014.title': 'Ruu Check',
   'puzzle.p015.title': 'Back Rank Sweep',
   'puzzle.p016.title': 'Pawn Promotion Oput',
   'puzzle.p017.title': 'Queen Sacrifice',
