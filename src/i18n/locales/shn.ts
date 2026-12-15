@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'သႂ်ႈၸႂ်သူတ်ႇ',
   'review.backToGame': 'ၶိုၼ်းၸူးၸွမ်း',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ႁဵၼ်းၶိုၼ်းၵဵတ်ႉ',
   'learn.subtitle': 'ႁဵၼ်းၵႂႃႇပိုတ်ႇ, သုတ်းၸွမ်း, လၢႆးၵႄႈ လႄႈ လၢႆးၵေႃႉ.',
   'learn.category.fundamentals': 'လၢႆးၵေႃႉ',

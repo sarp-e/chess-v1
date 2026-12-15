@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analiza gata',
   'review.backToGame': 'Ir ko xelipen',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Sikljuv šah',
   'learn.subtitle': 'Sikljuv otvaranja, finalia, taktika thaj bazno.',
   'learn.category.fundamentals': 'Bazno',

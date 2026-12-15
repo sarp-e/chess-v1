@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': '分析完成',
   'review.backToGame': '返回棋局',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': '學國際象棋',
   'learn.subtitle': '學習開局、殘局、戰術同基本功。',
   'learn.category.fundamentals': '基本功',

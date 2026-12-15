@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analize pabeigta',
   'review.backToGame': 'Atpakaļ uz spēli',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Mōcēs šohu',
   'learn.subtitle': 'Mōcēs atklōtnes, endšpīlus, taktiku i pamatus.',
   'learn.category.fundamentals': 'Pamati',

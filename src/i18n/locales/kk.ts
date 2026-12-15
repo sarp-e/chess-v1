@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Талдау аяқталды',
   'review.backToGame': 'Партияға оралу',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шахматты үйрену',
   'learn.subtitle': 'Дебюттерді, эндшпильді, тактиканы және негіздерді оқыңыз.',
   'learn.category.fundamentals': 'Негіздер',

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Botali esili',
   'review.backToGame': 'Zonga na lisano',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Yekola Shek',
   'learn.subtitle': 'Yekola mabandeli, nsuka, mayele mpe tina.',
   'learn.category.fundamentals': 'Tina',

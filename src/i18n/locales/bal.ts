@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'تجزیہ مکمل',
   'review.backToGame': 'بازی ءَ پدا',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'شطرنج سوج',
   'learn.subtitle': 'آغاز، انجام، چال و بنیاد ءَ سوج کن۔',
   'learn.category.fundamentals': 'بنیاد',

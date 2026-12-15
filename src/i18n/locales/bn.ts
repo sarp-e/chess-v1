@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'বিশ্লেষণ সম্পূর্ণ',
   'review.backToGame': 'খেলায় ফিরুন',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'দাবা শিখুন',
   'learn.subtitle': 'ওপেনিং, এন্ডগেম, কৌশল ও মূল বিষয় শিখুন।',
   'learn.category.fundamentals': 'মৌলিক বিষয়',

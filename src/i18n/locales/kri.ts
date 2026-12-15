@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisis dɔn',
   'review.backToGame': 'Go bak na di gem',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Lan Ches',
   'learn.subtitle': 'Lan opɛnin dɛm, ɛndgem dɛm, taktik dɛm, ɛn di fandamɛntal dɛm.',
   'learn.category.fundamentals': 'Fandamɛntal dɛm',

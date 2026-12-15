@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'شیکردنەوە تەواو بوو',
   'review.backToGame': 'گەڕانەوە بۆ یاری',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'فێربوونی شەترەنج',
   'learn.subtitle': 'دەستپێک، کۆتایی، تاکتیک و بنەماکان بخوێنە.',
   'learn.category.fundamentals': 'بنەماکان',

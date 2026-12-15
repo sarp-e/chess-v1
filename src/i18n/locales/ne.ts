@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'विश्लेषण पूरा भयो',
   'review.backToGame': 'खेलमा फर्कनुहोस्',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'चेस सिक्नुहोस्',
   'learn.subtitle': 'ओपनिङ, एन्डगेम, रणनीति र आधारभूत कुरा अध्ययन गर्नुहोस्।',
   'learn.category.fundamentals': 'आधारभूत',

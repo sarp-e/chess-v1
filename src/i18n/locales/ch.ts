@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Esta i analisis',
   'review.backToGame': 'Fanmalago\' tatte gi gineggue',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Estudia Chess',
   'learn.subtitle': 'Estudia i openings, endgames, taktika, yan fundamental.',
   'learn.category.fundamentals': 'Fundamental',

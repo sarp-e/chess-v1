@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Isuzuma ryarangiye',
   'review.backToGame': 'Subira ku mukino',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Iga Chess',
   'learn.subtitle': 'Iga imitangirize, iherezo, amayeri n\'ibanze.',
   'learn.category.fundamentals': 'Ibanze',

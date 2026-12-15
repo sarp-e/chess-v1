@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Falanqayntu way dhammaatay',
   'review.backToGame': 'Ku noqo ciyaarta',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Baro Shaxda',
   'learn.subtitle': 'Baro furitaannada, dhammaadka, xeeladaha iyo aasaaska.',
   'learn.category.fundamentals': 'Aasaaska',

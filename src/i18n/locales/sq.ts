@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analiza përfundoi',
   'review.backToGame': 'Kthehu te loja',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Mëso shah',
   'learn.subtitle': 'Studio hapjet, fundlojërat, taktikat dhe bazat.',
   'learn.category.fundamentals': 'Bazat',

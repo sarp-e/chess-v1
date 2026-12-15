@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analîz qediya',
   'review.backToGame': 'Vegere lîstikê',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Şetrencê Fêr Bibe',
   'learn.subtitle': 'Vekirin, dawî, taktîk û bingehan bixwîne.',
   'learn.category.fundamentals': 'Bingeh',

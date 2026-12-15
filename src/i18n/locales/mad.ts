@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisis tuntas',
   'review.backToGame': 'Mulè ka pamaènan',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Bajâ catur',
   'learn.subtitle': 'Bajâ pambukaan, akhir pamaènan, taktik, bân dâsar.',
   'learn.category.fundamentals': 'Dâsar',

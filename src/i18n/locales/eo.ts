@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analizo finita',
   'review.backToGame': 'Reen al partio',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Lerni ŝakon',
   'learn.subtitle': 'Studu malfermojn, finludojn, taktikon kaj fundamentojn.',
   'learn.category.fundamentals': 'Fundamentoj',

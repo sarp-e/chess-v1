@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analyse færdig',
   'review.backToGame': 'Tilbage til partiet',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Lær skak',
   'learn.subtitle': 'Studér åbninger, slutspil, taktik og grundprincipper.',
   'learn.category.fundamentals': 'Grundprincipper',

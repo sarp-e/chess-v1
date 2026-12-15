@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Тахлил битти',
   'review.backToGame': 'Оюнгъа къайт',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шахмат ёгрен',
   'learn.subtitle': 'Ачылышларны, сонъ оюнларны, тактиканы ве эсасларны ёгрен.',
   'learn.category.fundamentals': 'Эсаслар',

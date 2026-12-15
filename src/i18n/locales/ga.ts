@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Anailís críochnaithe',
   'review.backToGame': 'Ar ais go dtí an cluiche',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Foghlaim ficheall',
   'learn.subtitle': 'Foghlaim tosaithe, cluichí deiridh, beartaíocht agus bunghnéithe.',
   'learn.category.fundamentals': 'Bunghnéithe',

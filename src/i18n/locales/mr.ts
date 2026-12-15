@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'विश्लेषण पूर्ण',
   'review.backToGame': 'खेळाकडे परत',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'बुद्धिबळ शिका',
   'learn.subtitle': 'सुरुवात, अखेरचे डाव, डावपेच आणि मूलभूत गोष्टी शिका.',
   'learn.category.fundamentals': 'मूलभूत गोष्टी',

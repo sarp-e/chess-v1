@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Tapos na an analisis',
   'review.backToGame': 'Balik sa laro',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Mag-aram nin Chess',
   'learn.subtitle': 'Pag-aralan an mga opening, endgame, taktika, asin batayan.',
   'learn.category.fundamentals': 'Mga Batayan',

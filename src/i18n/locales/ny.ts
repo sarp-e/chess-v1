@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Kusanthula kwatha',
   'review.backToGame': 'Bwererani ku masewera',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Phunzirani Chess',
   'learn.subtitle': 'Phunzirani poyambira, pomaliza, njira zosewerera, ndi maziko.',
   'learn.category.fundamentals': 'Maziko',

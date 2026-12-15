@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analiżi lesta',
   'review.backToGame': 'Lura għall-logħba',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Tgħallem ix-xatranġ',
   'learn.subtitle': 'Studja l-ftuħ, it-tmiem tal-logħba, it-tattiċi u l-bażi.',
   'learn.category.fundamentals': 'Bażi',

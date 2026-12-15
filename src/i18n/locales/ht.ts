@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analiz fini',
   'review.backToGame': 'Tounen nan pati a',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Aprann echèk',
   'learn.subtitle': 'Etidye ouvèti, fen pati, taktik ak baz yo.',
   'learn.category.fundamentals': 'Baz yo',

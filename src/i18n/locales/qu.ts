@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Qhawariy tukusqa',
   'review.backToGame': 'Pukllaymanta kutiy',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ajedrez yachay',
   'learn.subtitle': 'Qallariykunata, tukuykunata, ñankunata, tiksikunatawan yachay.',
   'learn.category.fundamentals': 'Tiksikuna',

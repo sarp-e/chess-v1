@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Kua oti te tātari',
   'review.backToGame': 'Hoki ki te kēmu',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ako Chess',
   'learn.subtitle': 'Akohia ngā tīmatanga, ngā mutunga, ngā rautaki me ngā kaupapa tāpapa.',
   'learn.category.fundamentals': 'Ngā kaupapa tāpapa',

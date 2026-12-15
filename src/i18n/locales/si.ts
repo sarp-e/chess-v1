@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'විශ්ලේෂණය සම්පූර්ණයි',
   'review.backToGame': 'ක්‍රීඩාවට ආපසු',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'චෙස් ඉගෙන ගන්න',
   'learn.subtitle': 'ආරම්භක, අවසන් ක්‍රීඩා, උපක්‍රම සහ මූලික කරුණු අධ්‍යයනය කරන්න.',
   'learn.category.fundamentals': 'මූලික කරුණු',

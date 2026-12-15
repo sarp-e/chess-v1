@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analixi completa',
   'review.backToGame': 'Torna a-a partia',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Inpara i scacchi',
   'learn.subtitle': 'Studia averture, finali, tattica e fondamenti.',
   'learn.category.fundamentals': 'Fondamenti',

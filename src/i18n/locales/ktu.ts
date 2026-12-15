@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Kutala me suka',
   'review.backToGame': 'Vutuka na zaba',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Longuka Chess',
   'learn.subtitle': 'Longuka kuyantika, nsuka, mayele na bifulu ya ntete.',
   'learn.category.fundamentals': 'Bifulu ya ntete',

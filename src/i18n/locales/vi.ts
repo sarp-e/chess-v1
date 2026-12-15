@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Đã phân tích xong',
   'review.backToGame': 'Về ván đấu',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Học cờ vua',
   'learn.subtitle': 'Học khai cuộc, tàn cuộc, chiến thuật và kiến thức cơ bản.',
   'learn.category.fundamentals': 'Cơ bản',

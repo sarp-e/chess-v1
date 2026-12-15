@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'تجزیہ مکمل',
   'review.backToGame': 'کھیڈ وچ واپس',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'شطرنج سِکھو',
   'learn.subtitle': 'اوپننگ، اینڈ گیم، چالاں تے بنیاداں دا مطالعہ کرو۔',
   'learn.category.fundamentals': 'بنیاداں',

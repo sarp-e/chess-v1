@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Tshekatsheko e fedile',
   'review.backToGame': 'Boela mo papading',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ithute Chess',
   'learn.subtitle': 'Ithute dikgoreletso, tshimologo, maano le metheo.',
   'learn.category.fundamentals': 'Metheo',

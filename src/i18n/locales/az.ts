@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Təhlil tamamlandı',
   'review.backToGame': 'Oyuna qayıt',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Şahmat öyrən',
   'learn.subtitle': 'Açılışları, son oyunları, taktikanı və əsasları öyrən.',
   'learn.category.fundamentals': 'Əsaslar',

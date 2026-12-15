@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ការវិភាគរួចរាល់',
   'review.backToGame': 'ត្រឡប់ទៅហ្គេម',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'រៀនអុក',
   'learn.subtitle': 'សិក្សាការបើក ចុងហ្គេម យុទ្ធសាស្ត្រ និងមូលដ្ឋានគ្រឹះ។',
   'learn.category.fundamentals': 'មូលដ្ឋានគ្រឹះ',

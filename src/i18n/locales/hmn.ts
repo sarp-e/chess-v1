@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Tshuaj ntsuam tas lawm',
   'review.backToGame': 'Rov qab mus ua si',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Kawm Chess',
   'learn.subtitle': 'Kawm kev pib, kev xaus, tswv yim, thiab lub hauv paus.',
   'learn.category.fundamentals': 'Lub hauv paus',

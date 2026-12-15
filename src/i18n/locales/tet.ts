@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Análize remata',
   'review.backToGame': 'Fila ba jogu',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Aprende xadrez',
   'learn.subtitle': 'Estuda abertura, final, taktika no baze.',
   'learn.category.fundamentals': 'Baze',

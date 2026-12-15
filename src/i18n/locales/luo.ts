@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Ng\'iyo orumo',
   'review.backToGame': 'Dok e tem',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Puonj Chess',
   'learn.subtitle': 'Puonj chakruok, giko mar tem, mbaka, kod mise.',
   'learn.category.fundamentals': 'Mise',

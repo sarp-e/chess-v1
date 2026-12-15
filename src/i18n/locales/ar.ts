@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'اكتمل التحليل',
   'review.backToGame': 'العودة إلى المباراة',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'تعلّم الشطرنج',
   'learn.subtitle': 'ادرس الافتتاحيات ونهايات اللعب والتكتيكات والأساسيات.',
   'learn.category.fundamentals': 'الأساسيات',

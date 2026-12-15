@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analüüs valmis',
   'review.backToGame': 'Tagasi partii juurde',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Õpi malet',
   'learn.subtitle': 'Õpi avangud, lõppmängud, taktika ja alused.',
   'learn.category.fundamentals': 'Alused',

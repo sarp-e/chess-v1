@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Tapos na an pag-analisa',
   'review.backToGame': 'Balik ha duwa',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Pagtuon hin chess',
   'learn.subtitle': 'Tun-i an mga opening, endgame, taktika ngan batakan.',
   'learn.category.fundamentals': 'Batakan',

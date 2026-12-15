@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ವಿಶ್ಲೇಷಣೆ ಪೂರ್ಣ',
   'review.backToGame': 'ಆಟಕ್ಕೆ ಹಿಂತಿರುಗಿ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ಚೆಸ್ ಕಲಿಯಿರಿ',
   'learn.subtitle': 'ಆರಂಭಗಳು, ಅಂತ್ಯಗಳು, ತಂತ್ರಗಳು ಮತ್ತು ಮೂಲಭೂತ ಅಂಶಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡಿ.',
   'learn.category.fundamentals': 'ಮೂಲಭೂತ ಅಂಶಗಳು',

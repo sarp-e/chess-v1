@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analýza dokončená',
   'review.backToGame': 'Späť k partii',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Učiť sa šach',
   'learn.subtitle': 'Študuj otvorenia, koncovky, taktiku a základy.',
   'learn.category.fundamentals': 'Základy',

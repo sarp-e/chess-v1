@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Greining liðug',
   'review.backToGame': 'Aftur til dystin',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Læra skák',
   'learn.subtitle': 'Lær um opnanir, endatøkur, taktikk og grundleggjandi.',
   'learn.category.fundamentals': 'Grundleggjandi',

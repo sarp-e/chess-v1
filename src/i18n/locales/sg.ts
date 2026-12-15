@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'A bâ awe',
   'review.backToGame': 'Kîri na têni',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Manda Chess',
   'learn.subtitle': 'Bâ âkôzo tënë, âbûku ti gï, âgbâ ti gbâ, nga âtënë ti kôzo.',
   'learn.category.fundamentals': 'Tënë ti kôzo',

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ခွဲခြမ်းစိတ်ဖြာမှု ပြီးပါပြီ',
   'review.backToGame': 'ဂိမ်းသို့ ပြန်မည်',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'စစ်တုရင်သင်ယူမည်',
   'learn.subtitle': 'အဖွင့်၊ အဆုံး၊ နည်းပရိယာယ်နှင့် အခြေခံများကို လေ့လာပါ။',
   'learn.category.fundamentals': 'အခြေခံ',

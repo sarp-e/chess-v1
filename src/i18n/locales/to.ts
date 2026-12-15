@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Kuo mahino',
   'review.backToGame': 'Foki ki he va‘inga',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ako Sesi',
   'learn.subtitle': 'Ako ‘a e kamata, ngata, founga, mo e ngaahi tefito‘i me‘a.',
   'learn.category.fundamentals': 'Tefito‘i me‘a',

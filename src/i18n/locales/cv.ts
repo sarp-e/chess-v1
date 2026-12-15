@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Тишкерӳ вӗҫленчӗ',
   'review.backToGame': 'Вылява каялла',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шахмат вӗрен',
   'learn.subtitle': 'Дебютсем, эндшпильсем, тактика тата никӗссене вӗрен.',
   'learn.category.fundamentals': 'Никӗс',

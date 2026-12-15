@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Η ανάλυση ολοκληρώθηκε',
   'review.backToGame': 'Πίσω στην παρτίδα',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Μάθε σκάκι',
   'learn.subtitle': 'Μελέτησε ανοίγματα, φινάλε, τακτική και βασικές αρχές.',
   'learn.category.fundamentals': 'Βασικές αρχές',

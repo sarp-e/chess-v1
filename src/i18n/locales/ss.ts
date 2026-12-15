@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Kuhlatiya kuphelile',
   'review.backToGame': 'Buyela emdlalweni',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Fundza i-chess',
   'learn.subtitle': 'Fundza kuqala, kuphela, tindlela, nekuyisisekelo.',
   'learn.category.fundamentals': 'Tisekelo',

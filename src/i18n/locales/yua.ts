@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': "Ts'o'ok le análisis",
   'review.backToGame': "Suut ti' báaxal",
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Kaanbal ajedrez',
   'learn.subtitle': 'Kaanbal aperturas, finales, tácticas yéetel fundamentos.',
   'learn.category.fundamentals': 'Fundamentos',

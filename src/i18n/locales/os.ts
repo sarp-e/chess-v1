@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Анализ ныххæст',
   'review.backToGame': 'Фæстæмæ хъазтмæ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шахматтæ ахуыр кæнын',
   'learn.subtitle': 'Ахуыр кæн райдайæнтæ, эндшпильтæ, тактикæ æмæ бындуртæ.',
   'learn.category.fundamentals': 'Бындуртæ',

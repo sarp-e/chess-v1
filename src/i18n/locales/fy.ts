@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analyse klear',
   'review.backToGame': 'Werom nei partij',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Skaak leare',
   'learn.subtitle': 'Studearje iepenings, einspullen, taktyk en grûnbegjinsels.',
   'learn.category.fundamentals': 'Grûnbegjinsels',

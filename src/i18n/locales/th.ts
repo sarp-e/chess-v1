@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'วิเคราะห์เสร็จแล้ว',
   'review.backToGame': 'กลับไปที่เกม',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'เรียนหมากรุกสากล',
   'learn.subtitle': 'ศึกษาการเปิดเกม ช่วงท้ายเกม กลยุทธ์ และพื้นฐาน',
   'learn.category.fundamentals': 'พื้นฐาน',

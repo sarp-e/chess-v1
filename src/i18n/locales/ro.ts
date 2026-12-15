@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analiză încheiată',
   'review.backToGame': 'Înapoi la joc',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Învață șah',
   'learn.subtitle': 'Studiază deschideri, finaluri, tactică și bazele jocului.',
   'learn.category.fundamentals': 'Bazele',

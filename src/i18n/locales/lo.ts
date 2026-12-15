@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ວິເຄາະສຳເລັດ',
   'review.backToGame': 'ກັບໄປເກມ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ຮຽນໝາກຮຸກ',
   'learn.subtitle': 'ສຶກສາການເປີດເກມ, ປາຍເກມ, ກົນລະຍຸດ ແລະ ພື້ນຖານ.',
   'learn.category.fundamentals': 'ພື້ນຖານ',

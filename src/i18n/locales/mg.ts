@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Vita ny famakafakana',
   'review.backToGame': 'Hiverina amin\'ny lalao',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Mianara Chess',
   'learn.subtitle': 'Mianara fanokafana, farany lalao, tetika ary fototra.',
   'learn.category.fundamentals': 'Fototra',

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Mion-sgrùdadh deiseil',
   'review.backToGame': 'Air ais dhan gheama',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ionnsaich Tàileabord',
   'learn.subtitle': 'Rannsaich fosgladh, deireadh-geama, innleachdan agus bunaitean.',
   'learn.category.fundamentals': 'Bunaitean',

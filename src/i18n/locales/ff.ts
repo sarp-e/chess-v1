@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Ndaarugo timmi',
   'review.backToGame': 'Hootu e fijirde',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Jang echecs',
   'learn.subtitle': 'Jang fuɗɗorɗe, timmuɗe, ñaawooji e ko woni gaɗa.',
   'learn.category.fundamentals': 'Ko woni gaɗa',

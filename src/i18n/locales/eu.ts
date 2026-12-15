@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Azterketa amaituta',
   'review.backToGame': 'Itzuli partidara',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ikasi xakea',
   'learn.subtitle': 'Aztertu irekierak, amaierak, taktikak eta oinarriak.',
   'learn.category.fundamentals': 'Oinarriak',

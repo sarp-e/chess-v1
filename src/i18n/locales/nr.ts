@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Ukuhlaziya kuphelile',
   'review.backToGame': 'Buyela emdlalweni',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Funda Ichess',
   'learn.subtitle': 'Funda ukuvula, ukuphela, amaqhinga nemisinga.',
   'learn.category.fundamentals': 'Imisinga',

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Jehecha opa',
   'review.backToGame': 'Eju jey pu\'akápe',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Eaprende ajedrez',
   'learn.subtitle': 'Eaprende pytyvõ, opa, taktika ha mbo\'ehára.',
   'learn.category.fundamentals': 'Mbo\'ehára',

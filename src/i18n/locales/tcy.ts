@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ವಿಶ್ಲೇಷಣೆ ಮುಗಿಂಡ್',
   'review.backToGame': 'ಆಟೊಗು ಪಿರ ಪೋಲೆ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ಚೆಸ್ ಕಲ್ಪುಲೆ',
   'learn.subtitle': 'ಓಪನಿಂಗ್, ಎಂಡ್‌ಗೇಮ್, ತಂತ್ರೊಲು ಬೊಕ್ಕ ಮೂಲಭೂತ ವಿಷಯೊಲೆನ್ ಕಲ್ಪುಲೆ.',
   'learn.category.fundamentals': 'ಮೂಲಭೂತ',

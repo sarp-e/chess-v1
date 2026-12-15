@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Анализ дон',
   'review.backToGame': 'Бӧр партияӧ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Велӧдчыны шахмат',
   'learn.subtitle': 'Дебютъяс, эндшпильяс, тактика и сӧмын вылӧ.',
   'learn.category.fundamentals': 'Сӧмын',

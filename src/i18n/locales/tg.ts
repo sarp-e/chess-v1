@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Таҳлил анҷом ёфт',
   'review.backToGame': 'Бозгашт ба бозӣ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Омӯзиши шоҳмот',
   'learn.subtitle': 'Оғозҳо, анҷомҳо, тактика ва асосҳоро омӯзед.',
   'learn.category.fundamentals': 'Асосҳо',

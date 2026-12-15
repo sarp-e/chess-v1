@@ -85,7 +85,7 @@ export default function LearnPage() {
 
           {section.fen && (
             <div>
-              <div className="max-w-xs mx-auto">
+              <div className="max-w-xs mx-auto" dir="ltr">
                 <Chessboard
                   options={{
                     position: section.fen,

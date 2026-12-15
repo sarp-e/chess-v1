@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Kuongorora kwapera',
   'review.backToGame': 'Dzokera kumutambo',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Dzidza Chess',
   'learn.subtitle': 'Dzidza kuvhura, kupedzisa, maitiro nezvakakosha.',
   'learn.category.fundamentals': 'Zvakakosha',

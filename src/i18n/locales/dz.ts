@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ཞིབ་དཔྱད་ཚར་ཡི།',
   'review.backToGame': 'རྩེད་མོ་ལུ་ཕྱིར་ལོག',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ཤཱག་སྦྱོང་།',
   'learn.subtitle': 'འགོ་འཛུགས། མཇུག་རྩེ། འཐབ་ཐབས་དང་གཞི་རྩ་ཚུ་སྦྱོང་།',
   'learn.category.fundamentals': 'གཞི་རྩ།',

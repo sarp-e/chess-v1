@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Ontleding voltooi',
   'review.backToGame': 'Terug na spel',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Leer skaak',
   'learn.subtitle': 'Bestudeer openings, eindspele, taktiek en grondbeginsels.',
   'learn.category.fundamentals': 'Grondbeginsels',

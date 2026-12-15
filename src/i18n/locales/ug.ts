@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'تەھلىل تامام',
   'review.backToGame': 'ئويۇنغا قايت',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'شاھمات ئۆگەن',
   'learn.subtitle': 'ئېچىلىش، ئاخىرلىشىش، تاكتىكا ۋە ئاساسلارنى ئۆگىنىڭ.',
   'learn.category.fundamentals': 'ئاساسلار',

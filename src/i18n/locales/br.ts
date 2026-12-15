@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Dielfennadenn echuet',
   'review.backToGame': 'Distreiñ d\'ar c\'hrogad',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Deskiñ ar c\'hoari echedoù',
   'learn.subtitle': 'Studiañ an digoradurioù, ar fin-c\'hoarioù, an daktikoù hag ar re-diazez.',
   'learn.category.fundamentals': 'Diazezoù',

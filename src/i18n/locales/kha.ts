@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Ka analysis la hap',
   'review.backToGame': 'Wad sha ka khel',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Learn Chess',
   'learn.subtitle': 'Ïaleh ki opening, endgame, tactics bad fundamentals.',
   'learn.category.fundamentals': 'Fundamentals',

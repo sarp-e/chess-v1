@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'विश्लेषण क्वचाल',
   'review.backToGame': 'ल्वायय् लिहां',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'चेस क्यना काय्',
   'learn.subtitle': 'ओपनिङ, एन्डगेम, रणनीति व आधार अध्ययन यानादिसँ।',
   'learn.category.fundamentals': 'आधार',

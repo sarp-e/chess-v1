@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'An kammala bincike',
   'review.backToGame': 'Koma wasa',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Koyi Chess',
   'learn.subtitle': 'Koyi buɗewa, ƙarshen wasa, dabaru, da muhimman abubuwa.',
   'learn.category.fundamentals': 'Muhimman abubuwa',

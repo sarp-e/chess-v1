@@ -37,7 +37,7 @@ export default {
 1. Add the key to `en.ts` (under a section comment). Data-file text (bots, lessons, puzzles)
    is keyed by stable id and read with `dataText(key, englishFallback)`, like `shopText` for the shop.
 2. `npx tsx scripts/missing-locale-keys.ts` lists the missing keys per locale and writes
-   `src/i18n/delta/_todo.json` (`{ key: English }`). For one locale: `npx tsx scripts/missing-locale-keys.ts <code>`.
+   `src/i18n/delta/_todo.json` (`{ key: English }`; generated and git-ignored). For one locale: `npx tsx scripts/missing-locale-keys.ts <code>`.
 3. Translate those values into `src/i18n/delta/<code>.json` (same flat `{ key: text }` shape, only the missing keys).
 4. `npx tsx scripts/merge-locale-delta.ts <code>` inserts them into `locales/<code>.ts` in `en.ts` order,
    under the matching section comment, quoting values safely. Keys not in `en.ts` are refused.

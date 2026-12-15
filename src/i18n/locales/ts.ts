@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Ku xopaxopa ku hetisiwile',
   'review.backToGame': 'Tlhelela eka mutlango',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Dyondza Chess',
   'learn.subtitle': 'Dyondza ku sungula, ku hetisa, switirhisiwa, ni leswi nga eka masungulo.',
   'learn.category.fundamentals': 'Masungulo',

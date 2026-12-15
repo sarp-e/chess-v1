@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Sɛgɛsɛgɛli banna',
   'review.backToGame': 'Ka segin ŋɛnɛ la',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ka sɛtɛrɛ dege',
   'learn.subtitle': 'Daminɛw, laban, fɛnw ni jɔyɔrɔw dege.',
   'learn.category.fundamentals': 'Jɔyɔrɔw',

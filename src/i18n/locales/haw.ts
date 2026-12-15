@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Ua pau ka loiloi',
   'review.backToGame': 'Hoʻi i ka pāʻani',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Aʻo i ka Chess',
   'learn.subtitle': 'E aʻo i nā wehe, nā hopena, nā hoʻolālā, a me nā kumu.',
   'learn.category.fundamentals': 'Nā kumu',

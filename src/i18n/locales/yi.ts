@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'אַנאַליז פֿאַרענדיקט',
   'review.backToGame': 'צוריק צום שפּיל',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'לערן שאך',
   'learn.subtitle': 'שטודירט עפֿענונגען, ענדשפּילן, טאַקטיק און יסודות.',
   'learn.category.fundamentals': 'יסודות',

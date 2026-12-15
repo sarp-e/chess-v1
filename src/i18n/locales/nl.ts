@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analyse voltooid',
   'review.backToGame': 'Terug naar partij',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Schaken leren',
   'learn.subtitle': 'Bestudeer openingen, eindspelen, tactiek en de basis.',
   'learn.category.fundamentals': 'Basis',

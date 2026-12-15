@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': '解析完了',
   'review.backToGame': '対局に戻る',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'チェスを学ぶ',
   'learn.subtitle': 'オープニング、エンドゲーム、タクティクス、基本を学ぼう。',
   'learn.category.fundamentals': '基本',

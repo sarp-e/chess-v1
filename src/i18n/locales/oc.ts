@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisi acabada',
   'review.backToGame': 'Tornar a la partida',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Aprene los escacs',
   'learn.subtitle': 'Estudiatz las dobertas, las finalas, la tactica e las basas.',
   'learn.category.fundamentals': 'Basas',

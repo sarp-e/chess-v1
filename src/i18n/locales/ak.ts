@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Nsɛsɛ awie',
   'review.backToGame': 'San kɔ agoru no mu',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Sua Chess',
   'learn.subtitle': 'Sua mfitiaseɛ, awieɛ, nyansa ne nnyinasoɔ.',
   'learn.category.fundamentals': 'Nnyinasoɔ',

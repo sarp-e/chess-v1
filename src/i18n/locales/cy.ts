@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': "Dadansoddiad wedi'i gwblhau",
   'review.backToGame': "Yn ôl i'r gêm",
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Dysgu gwyddbwyll',
   'learn.subtitle': 'Astudiwch agoriadau, gêm ddiwedd, tactegau a hanfodion.',
   'learn.category.fundamentals': 'Hanfodion',

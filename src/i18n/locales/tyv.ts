@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Анализ дооскан',
   'review.backToGame': 'Оюнче эглир',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шахматты өөренир',
   'learn.subtitle': 'Дебюттерни, эндшпильдерни, тактиканы база шылгалдаларны өөрен.',
   'learn.category.fundamentals': 'Ундезин',

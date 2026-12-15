@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Uñakipawix tukuyitawa',
   'review.backToGame': 'Anatawir kutt’aña',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ajedrez yatiqaña',
   'learn.subtitle': 'Qalltäwinaka, tukuyäwinaka, amuyunaka ukat taypi yatiñanaka yatiqam.',
   'learn.category.fundamentals': 'Taypi yatiñanaka',

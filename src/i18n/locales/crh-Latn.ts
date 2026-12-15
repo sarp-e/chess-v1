@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Tahlil bitti',
   'review.backToGame': 'Oyunğa qayt',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Şahmat ögren',
   'learn.subtitle': 'Açılışlarnı, soñ oyunlarnı, taktikanı ve esaslarnı ögren.',
   'learn.category.fundamentals': 'Esaslar',

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Kusanduliska kwamara',
   'review.backToGame': 'Bwererani ku masewero',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ŵerenga Chess',
   'learn.subtitle': 'Ŵerengani openings, endgames, tactics na vya pasi.',
   'learn.category.fundamentals': 'Vya pasi',

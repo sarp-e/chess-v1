@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': '분석 완료',
   'review.backToGame': '게임으로 돌아가기',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': '체스 배우기',
   'learn.subtitle': '오프닝, 엔드게임, 전술, 기본기를 공부하세요.',
   'learn.category.fundamentals': '기본기',

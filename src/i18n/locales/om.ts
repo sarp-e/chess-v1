@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Xiinxalli xumurameera',
   'review.backToGame': "Gara taphaatti deebi'i",
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Chess Barachuu',
   'learn.subtitle': "Banaa, xumura, tarsiimoo fi bu'uura qo'adhu.",
   'learn.category.fundamentals': "Bu'uura",

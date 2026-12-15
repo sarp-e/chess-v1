@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Nalpas ti analisis',
   'review.backToGame': 'Agsubli iti ay-ayam',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Agadal iti chess',
   'learn.subtitle': 'Adalem dagiti pangrugian, katapusan, taktika, ken pundasion.',
   'learn.category.fundamentals': 'Pundasion',

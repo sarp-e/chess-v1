@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analysis ekōn',
   'review.backToGame': 'Ilọk ñan game',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ekkatak Chess',
   'learn.subtitle': 'Ekkatak opening, endgame, tactic, im jinoñ ko.',
   'learn.category.fundamentals': 'Jinoñ ko',

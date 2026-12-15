@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Аналіз завершаны',
   'review.backToGame': 'Назад да гульні',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Вучыць шахматы',
   'learn.subtitle': 'Вывучайце дэбюты, эндшпілі, тактыку і асновы.',
   'learn.category.fundamentals': 'Асновы',

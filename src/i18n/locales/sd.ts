@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'تجزيو مڪمل',
   'review.backToGame': 'راند ڏانهن واپس',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'شطرنج سکو',
   'learn.subtitle': 'اوپننگ، اينڊ گيم، حڪمت عملي ۽ بنيادي ڳالهيون پڙهو.',
   'learn.category.fundamentals': 'بنيادي ڳالهيون',

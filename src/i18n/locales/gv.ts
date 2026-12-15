@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Ashlish jeant',
   'review.backToGame': 'Reesht dys y cloie',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ynsee Çhess',
   'learn.subtitle': 'Ynsee toshiaghtyn, jerrey-cloieyn, taktickyn as bunneydyn.',
   'learn.category.fundamentals': 'Bunneydyn',

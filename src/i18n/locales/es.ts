@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Análisis completo',
   'review.backToGame': 'Volver a la partida',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Aprender ajedrez',
   'learn.subtitle': 'Estudia aperturas, finales, tácticas y fundamentos.',
   'learn.category.fundamentals': 'Fundamentos',

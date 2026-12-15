@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analysis perfecta',
   'review.backToGame': 'Ad ludum redire',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Scacchos discere',
   'learn.subtitle': 'Initia, fines, tacticam et fundamenta disce.',
   'learn.category.fundamentals': 'Fundamenta',

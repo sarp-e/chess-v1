@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analysen klar',
   'review.backToGame': 'Tillbaka till partiet',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Lär dig schack',
   'learn.subtitle': 'Studera öppningar, slutspel, taktik och grunder.',
   'learn.category.fundamentals': 'Grunder',

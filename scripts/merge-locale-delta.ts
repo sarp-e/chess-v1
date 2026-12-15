@@ -28,6 +28,8 @@ const unknown = Object.keys(delta).filter(k => !(k in sectionOf))
 if (unknown.length) throw new Error(`keys not in en.ts, nothing written:\n  ${unknown.join('\n  ')}`)
 
 const placeholders = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join()
+const mismatched = Object.keys(delta).filter(k => placeholders(delta[k]) !== placeholders(en[k as keyof typeof en]))
+if (mismatched.length) throw new Error(`placeholders differ from English, nothing written:\n  ${mismatched.join('\n  ')}`)
 const quote = (v: string) =>
   /['\\\n\r]/.test(v) ? JSON.stringify(v) : `'${v}'` // "…" for apostrophes, as TRANSLATING.md says
 
@@ -37,8 +39,6 @@ let added = 0
 for (const [i, key] of enKeys.entries()) {
   if (!(key in delta)) continue
   if (lineOf(key) !== -1) { console.warn(`skip ${key}: already in ${code}.ts`); continue }
-  if (placeholders(delta[key]) !== placeholders(en[key as keyof typeof en]))
-    console.warn(`warning ${key}: placeholders differ from English`)
   const entry = `  '${key}': ${quote(delta[key])},`
   const prev = enKeys.slice(0, i).reverse().find(k => lineOf(k) !== -1)
   const firstInSection = !prev || sectionOf[prev] !== sectionOf[key]
@@ -46,7 +46,8 @@ for (const [i, key] of enKeys.entries()) {
   if (firstInSection && comment !== -1) lines.splice(comment + 1, 0, entry)
   else if (firstInSection) {
     const at = prev ? lineOf(prev) + 1 : lines.findIndex(l => l.startsWith('export default {')) + 1
-    lines.splice(at, 0, ...(prev ? [''] : []), `  ${sectionOf[key]}`, entry)
+    // Exactly one blank line between sections: add one before (if not first) and after (if a section follows directly).
+    lines.splice(at, 0, ...(prev ? [''] : []), `  ${sectionOf[key]}`, entry, ...(lines[at]?.startsWith('  //') ? [''] : []))
   } else lines.splice(lineOf(prev) + 1, 0, entry)
   added++
 }

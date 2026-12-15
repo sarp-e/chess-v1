@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'വിശകലനം പൂർത്തിയായി',
   'review.backToGame': 'ഗെയിമിലേക്ക് മടങ്ങുക',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ചെസ്സ് പഠിക്കുക',
   'learn.subtitle': 'ഓപ്പണിങ്ങുകൾ, എൻഡ്ഗെയിമുകൾ, തന്ത്രങ്ങൾ, അടിസ്ഥാനങ്ങൾ എന്നിവ പഠിക്കൂ.',
   'learn.category.fundamentals': 'അടിസ്ഥാനങ്ങൾ',

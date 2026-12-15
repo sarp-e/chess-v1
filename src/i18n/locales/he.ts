@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'הניתוח הושלם',
   'review.backToGame': 'חזרה למשחק',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'למד שחמט',
   'learn.subtitle': 'למד פתיחות, סיומים, טקטיקה ויסודות.',
   'learn.category.fundamentals': 'יסודות',

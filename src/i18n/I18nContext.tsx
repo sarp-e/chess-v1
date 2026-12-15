@@ -41,15 +41,17 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   const target = resolveLanguage(settings.language, preferred, needsGeo ? geoLang : null)
 
-  // Non-English dictionaries load lazily; render English until ready, then switch.
-  const [, setLoadedCount] = useState(0)
+  // Non-English dictionaries load lazily; keep rendering the last fully loaded
+  // language until the target is ready, then switch.
+  const [shown, setShown] = useState<LangCode>(isLoaded(target) ? target : DEFAULT_LANGUAGE)
+  if (isLoaded(target) && shown !== target) setShown(target)
   useEffect(() => {
     if (isLoaded(target)) return
     let cancelled = false
-    loadLanguage(target).then(() => { if (!cancelled) setLoadedCount(n => n + 1) })
+    loadLanguage(target).then(() => { if (!cancelled) setShown(isLoaded(target) ? target : s => s) })
     return () => { cancelled = true }
   }, [target])
-  const lang = isLoaded(target) ? target : DEFAULT_LANGUAGE
+  const lang = isLoaded(target) ? target : shown
 
   useEffect(() => {
     document.documentElement.lang = lang

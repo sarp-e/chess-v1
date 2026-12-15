@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analiza skōńczōno',
   'review.backToGame': 'Nazot do gry',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ucz sie szachōw',
   'learn.subtitle': 'Ucz sie otwarć, końcōwek, taktyki i podstaw.',
   'learn.category.fundamentals': 'Podstawy',

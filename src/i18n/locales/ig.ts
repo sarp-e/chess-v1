@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Nyocha emezuru',
   'review.backToGame': 'Laghachi n\'egwu',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Mụta chess',
   'learn.subtitle': 'Mụta mmalite, njedebe, atụmatụ na ntọala.',
   'learn.category.fundamentals': 'Ntọala',

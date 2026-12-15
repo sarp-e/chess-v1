@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Шинжилгээ дууслаа',
   'review.backToGame': 'Тоглоом руу буцах',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шатар сурах',
   'learn.subtitle': 'Нээлт, төгсгөл, тактик, үндсийг судал.',
   'learn.category.fundamentals': 'Үндэс',

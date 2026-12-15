@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Uchanganuzi umekamilika',
   'review.backToGame': 'Rudi kwenye mchezo',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Jifunze Chesi',
   'learn.subtitle': 'Soma ufunguzi, mwisho wa mchezo, mbinu na misingi.',
   'learn.category.fundamentals': 'Misingi',

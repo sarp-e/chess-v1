@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Kpɔkpɔ wu enu',
   'review.backToGame': 'Trɔ yi nyaʋiʋli la me',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Srɔ̃ Chess',
   'learn.subtitle': 'Srɔ̃ nuwo abe egɔmedede, nuwuwu, aɖaŋudzedze kple gɔmeɖoɖo.',
   'learn.category.fundamentals': 'Gɔmeɖoɖo',

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analyysi valmis',
   'review.backToGame': 'Takaisin peliin',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Opi shakkia',
   'learn.subtitle': 'Opiskele avauksia, loppupelejä, taktiikkaa ja perusteita.',
   'learn.category.fundamentals': 'Perusteet',

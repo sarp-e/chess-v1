@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'విశ్లేషణ పూర్తయింది',
   'review.backToGame': 'ఆటకు తిరిగి',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'చెస్ నేర్చుకోండి',
   'learn.subtitle': 'ఓపెనింగ్‌లు, ఎండ్‌గేమ్‌లు, ఎత్తుగడలు, ప్రాథమికాంశాలు నేర్చుకోండి.',
   'learn.category.fundamentals': 'ప్రాథమికాలు',

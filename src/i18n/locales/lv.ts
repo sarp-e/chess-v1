@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analīze pabeigta',
   'review.backToGame': 'Atpakaļ uz partiju',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Mācīties šahu',
   'learn.subtitle': 'Apgūsti atklātnes, endšpīlus, taktiku un pamatus.',
   'learn.category.fundamentals': 'Pamati',

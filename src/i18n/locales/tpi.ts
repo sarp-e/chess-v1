@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Lukluk i pinis',
   'review.backToGame': 'Bek long gem',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Lainim Ches',
   'learn.subtitle': 'Stadi long statim, pinis, trik, na ol bikpela samting.',
   'learn.category.fundamentals': 'Ol bikpela samting',

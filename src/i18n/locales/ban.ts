@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisis puput',
   'review.backToGame': 'Mawali ka main',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Sinau Catur',
   'learn.subtitle': 'Sinau pembukaan, akhir main, taktik, lan dasar.',
   'learn.category.fundamentals': 'Dasar',

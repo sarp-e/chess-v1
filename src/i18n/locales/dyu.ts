@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Lajɛ banna',
   'review.backToGame': 'Ka segin tulon na',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ka ɲɛnɛ kalan',
   'learn.subtitle': 'Daminɛw, ban-ɲɛ, ɲɛnɛ ni jusigilan kalan.',
   'learn.category.fundamentals': 'Jusigilan',

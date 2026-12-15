@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ਵਿਸ਼ਲੇਸ਼ਣ ਪੂਰਾ',
   'review.backToGame': 'ਖੇਡ ਵਿੱਚ ਵਾਪਸ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ਸ਼ਤਰੰਜ ਸਿੱਖੋ',
   'learn.subtitle': 'ਓਪਨਿੰਗ, ਐਂਡਗੇਮ, ਚਾਲਾਂ ਅਤੇ ਬੁਨਿਆਦਾਂ ਦਾ ਅਧਿਐਨ ਕਰੋ।',
   'learn.category.fundamentals': 'ਬੁਨਿਆਦਾਂ',

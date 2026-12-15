@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Seljeriş tamamlandy',
   'review.backToGame': 'Oýuna gaýt',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Şaşka öwren',
   'learn.subtitle': 'Açylyşlary, ahyrky oýunlary, taktikany we esaslary öwren.',
   'learn.category.fundamentals': 'Esaslar',

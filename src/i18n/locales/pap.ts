@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Análisis kompletá',
   'review.backToGame': 'Bèk na partida',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Siña Shaki',
   'learn.subtitle': 'Studia apertura, final, taktika i fundamentu.',
   'learn.category.fundamentals': 'Fundamentu',

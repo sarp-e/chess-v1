@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Чинчийии бүттэ',
   'review.backToGame': 'Оонньууга төнүн',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шахмат үөрэн',
   'learn.subtitle': 'Дебюттары, эндшпили, тактиканы уонна төрүтү үөрэт.',
   'learn.category.fundamentals': 'Төрүт',

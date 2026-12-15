@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Анализ пытыме',
   'review.backToGame': 'Модышко пӧртылаш',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шахмат шымлаш',
   'learn.subtitle': 'Тӱҥалтыш, эндшпиль, тактика да негызым шымле.',
   'learn.category.fundamentals': 'Негыз',

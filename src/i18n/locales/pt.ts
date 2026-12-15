@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Análise concluída',
   'review.backToGame': 'Voltar à partida',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Aprender xadrez',
   'learn.subtitle': 'Estude aberturas, finais, táticas e fundamentos.',
   'learn.category.fundamentals': 'Fundamentos',

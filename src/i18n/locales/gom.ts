@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'विश्लेषण जालें',
   'review.backToGame': 'खेळाक परत',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'शतरंज शिक',
   'learn.subtitle': 'सुरवात, शेवट, डाव आनी मूळ तत्वां शिकात.',
   'learn.category.fundamentals': 'मूळ तत्वां',

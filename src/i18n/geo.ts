@@ -22,21 +22,24 @@ const COUNTRY_LANGUAGE: Record<string, string> = {
 const STORAGE_KEY = 'chess-geo-country'
 let pending: Promise<LangCode | null> | null = null
 
-// Asks /api/geo at most once per session. Any failure (including local
+// Asks /api/geo at most once per page load (a successful answer is also kept
+// in sessionStorage; network errors and non-JSON replies are not). Any failure (including local
 // `vite dev`, where /api does not exist) resolves to null, i.e. English.
 export function geoLanguage(): Promise<LangCode | null> {
   pending ??= (async () => {
     let country: string | null = null
     try { country = sessionStorage.getItem(STORAGE_KEY) } catch { /* storage blocked */ }
     if (country === null) {
+      let ok = false
       country = ''
       try {
         const res = await fetch('/api/geo')
         if (res.ok && res.headers.get('content-type')?.includes('application/json')) {
           country = String((await res.json()).country ?? '').toUpperCase()
+          ok = true
         }
       } catch { /* offline or no /api */ }
-      try { sessionStorage.setItem(STORAGE_KEY, country) } catch { /* storage blocked */ }
+      if (ok) try { sessionStorage.setItem(STORAGE_KEY, country) } catch { /* storage blocked */ }
     }
     const tag = COUNTRY_LANGUAGE[country]
     return tag ? matchLanguage([tag]) : null

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Sa oti na vakadikevi',
   'review.backToGame': 'Lesu ki na sota',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Vuli Chess',
   'learn.subtitle': 'Vulica na tekivu, na icavacava, na vakasama kei na ivakavuvuli taumada.',
   'learn.category.fundamentals': 'Ivakavuvuli Taumada',

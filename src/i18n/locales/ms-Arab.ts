@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'انليسيس سلساي',
   'review.backToGame': 'کمبالي کڤرماءينن',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'بلاجر چاتور',
   'learn.subtitle': 'ڤلاجري ڤمبوکاءن، ڤرماءينن اخير، تکتيک دان اساس.',
   'learn.category.fundamentals': 'اساس',

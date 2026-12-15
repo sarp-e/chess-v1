@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisis réngsé',
   'review.backToGame': 'Balik ka pertandingan',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Diajar catur',
   'learn.subtitle': 'Diajar bukaan, kaayaan ahir, taktik, jeung dasar-dasar.',
   'learn.category.fundamentals': 'Dasar',

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analysen er ferdig',
   'review.backToGame': 'Tilbake til partiet',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Lær sjakk',
   'learn.subtitle': 'Studer åpninger, sluttspill, taktikk og det grunnleggende.',
   'learn.category.fundamentals': 'Grunnleggende',

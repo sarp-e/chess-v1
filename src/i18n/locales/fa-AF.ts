@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'تحلیل کامل شد',
   'review.backToGame': 'بازگشت به بازی',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'آموزش شطرنج',
   'learn.subtitle': 'گشایش‌ها، آخربازی‌ها، تکتیک‌ها و اصول را بیاموزید.',
   'learn.category.fundamentals': 'اصول',

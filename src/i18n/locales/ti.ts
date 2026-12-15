@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ትንተና ተወዲኡ',
   'review.backToGame': 'ናብ ጸወታ ተመለስ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ቼስ ተማሃር',
   'learn.subtitle': 'መጀመርታ፣ መወዳእታ፣ ታክቲክ፣ መሰረታዊ ነገራት ተማሃር።',
   'learn.category.fundamentals': 'መሰረታዊ',

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'U sengulusa zwo fhela',
   'review.backToGame': 'Vhuya kha mutambo',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Guda chess',
   'learn.subtitle': 'Guda zwa u thoma, u fhela, tshikhala na zwa vhukuma.',
   'learn.category.fundamentals': 'Zwa vhukuma',

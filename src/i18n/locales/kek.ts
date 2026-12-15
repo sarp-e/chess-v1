@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Xtz’aqal li ilb’al',
   'review.backToGame': 'Sutq’i saꞌ li q’oyink',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Tzolok ajedrez',
   'learn.subtitle': 'Tzol li xtiqib’ankil, xnumtajik, rub’el ut li xb’een.',
   'learn.category.fundamentals': 'Xb’een',

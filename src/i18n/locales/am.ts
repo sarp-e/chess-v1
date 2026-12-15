@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ትንተና ተጠናቋል',
   'review.backToGame': 'ወደ ጨዋታው ተመለስ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ቼዝ ተማር',
   'learn.subtitle': 'መክፈቻዎችን፣ የመጨረሻ ጨዋታዎችን፣ ታክቲኮችን እና መሠረታዊ ነገሮችን ያጥኑ።',
   'learn.category.fundamentals': 'መሠረታዊ ነገሮች',

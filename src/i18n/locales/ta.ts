@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'பகுப்பாய்வு முடிந்தது',
   'review.backToGame': 'ஆட்டத்திற்குத் திரும்பு',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'சதுரங்கம் கற்றுக்கொள்',
   'learn.subtitle': 'தொடக்கங்கள், இறுதி ஆட்டங்கள், தந்திரங்கள், அடிப்படைகளைப் படியுங்கள்.',
   'learn.category.fundamentals': 'அடிப்படைகள்',

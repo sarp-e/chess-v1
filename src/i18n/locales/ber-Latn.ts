@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Tasleḍt tekfa',
   'review.backToGame': 'Uɣal ɣer tiremt',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Ɣer chess',
   'learn.subtitle': 'Ɣer tazwara, taggara, tiɣuriwin d yisefka n tazwara.',
   'learn.category.fundamentals': 'Isefka',

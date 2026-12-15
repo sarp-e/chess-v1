@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisis kelar',
   'review.backToGame': 'Balik ke game',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Belajar Catur',
   'learn.subtitle': 'Pelajarin pembukaan, akhir permainan, taktik, dan dasar-dasarnya.',
   'learn.category.fundamentals': 'Dasar',

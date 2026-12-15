@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Аналіз завершено',
   'review.backToGame': 'Назад до партії',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Вивчай шахи',
   'learn.subtitle': 'Вивчай дебюти, ендшпілі, тактику й основи.',
   'learn.category.fundamentals': 'Основи',

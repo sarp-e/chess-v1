@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Таллам чекхбаьлла',
   'review.backToGame': 'Ловзарна юхадерзор',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шахматаш деша',
   'learn.subtitle': 'Дешар дӀадоьху дебюташ, эндшпилаш, тактика а, лаьттаза а.',
   'learn.category.fundamentals': 'Лаьтта',

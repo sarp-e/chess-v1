@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'जांच पूरी होई गेई',
   'review.backToGame': 'खेड च वापस',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'शतरंज सिक्खो',
   'learn.subtitle': 'शुरुआतां, अंत दियां चालां, रणनीति ते बुनियादी गल्लां पढ़ो।',
   'learn.category.fundamentals': 'बुनियादी गल्लां',

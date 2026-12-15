@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Վերլուծությունն ավարտվեց',
   'review.backToGame': 'Հետ՝ խաղին',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Սովորել շախմատ',
   'learn.subtitle': 'Ուսումնասիրեք դեբյուտներ, վերջնախաղեր, տակտիկա և հիմունքներ։',
   'learn.category.fundamentals': 'Հիմունքներ',

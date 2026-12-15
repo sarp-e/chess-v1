@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Az elemzés kész',
   'review.backToGame': 'Vissza a játszmához',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Sakk tanulása',
   'learn.subtitle': 'Tanulj megnyitásokat, végjátékokat, taktikát és alapokat.',
   'learn.category.fundamentals': 'Alapok',

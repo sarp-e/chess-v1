@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'વિશ્લેષણ પૂર્ણ',
   'review.backToGame': 'રમતમાં પાછા',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ચેસ શીખો',
   'learn.subtitle': 'ઓપનિંગ, એન્ડગેમ, યુક્તિઓ અને પાયાની બાબતો શીખો.',
   'learn.category.fundamentals': 'પાયાની બાબતો',

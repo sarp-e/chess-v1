@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Greiningu lokið',
   'review.backToGame': 'Aftur í skákina',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Læra skák',
   'learn.subtitle': 'Lærðu byrjanir, endatöfl, leikfléttur og grunnatriði.',
   'learn.category.fundamentals': 'Grunnatriði',

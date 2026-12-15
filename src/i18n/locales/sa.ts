@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'विश्लेषणं समाप्तम्',
   'review.backToGame': 'क्रीडां प्रति पुनः',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'शतरञ्जं शिक्षतु',
   'learn.subtitle': 'आरम्भान्, अन्त्यक्रीडाः, युक्तीः, मूलतत्त्वानि च अध्ययतु।',
   'learn.category.fundamentals': 'मूलतत्त्वानि',

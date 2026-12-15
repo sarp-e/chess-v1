@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Tahlil tugadi',
   'review.backToGame': 'Partiyaga qaytish',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Shaxmat o‘rganish',
   'learn.subtitle': 'Debyutlar, endshpil, taktika va asoslarni o‘rganing.',
   'learn.category.fundamentals': 'Asoslar',

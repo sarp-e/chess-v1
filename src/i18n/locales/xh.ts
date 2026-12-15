@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Uhlalutyo lugqityiwe',
   'review.backToGame': 'Buyela emdlalweni',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Funda i-chess',
   'learn.subtitle': 'Funda ukuvula, ukuphela, amaqhinga neziseko.',
   'learn.category.fundamentals': 'Iziseko',

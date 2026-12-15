@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analiz fini',
   'review.backToGame': 'Retourn dan parti',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Aprann Lesek',
   'learn.subtitle': 'Etidye ouvèrtir, lafen, taktik ek baz.',
   'learn.category.fundamentals': 'Baz',

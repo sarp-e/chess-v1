@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analizė baigta',
   'review.backToGame': 'Atgal į partiją',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Mokykis šachmatų',
   'learn.subtitle': 'Studijuok debiutus, pabaigtuves, taktiką ir pagrindus.',
   'learn.category.fundamentals': 'Pagrindai',

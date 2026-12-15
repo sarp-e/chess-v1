@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analysa gárvvis',
   'review.backToGame': 'Máhcat spellui',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Oahpa šahka',
   'learn.subtitle': 'Oahpa rabasteaddjiid, loahpageahččalusaid, taktihka ja vuođđuid.',
   'learn.category.fundamentals': 'Vuođđu',

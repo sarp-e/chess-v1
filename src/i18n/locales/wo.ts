@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Saytu bi jeex na',
   'review.backToGame': 'Dellu ci pàrtiy bi',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Jàng échecs',
   'learn.subtitle': 'Jàng ouverture, finale, taktik ak lépp lu jëm ci fondamaa.',
   'learn.category.fundamentals': 'Fondamaa',

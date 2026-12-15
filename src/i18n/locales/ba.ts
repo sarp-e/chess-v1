@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Анализ тамамланды',
   'review.backToGame': 'Уйынға ҡайтырға',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шахмат өйрәнергә',
   'learn.subtitle': 'Асыу, ахыр уйын, тактика һәм нигеҙҙәрҙе өйрәнегеҙ.',
   'learn.category.fundamentals': 'Нигеҙҙәр',

@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Àyẹ̀wò ti parí',
   'review.backToGame': 'Padà sí ere',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Kọ́ Ṣẹ́ẹ̀sì',
   'learn.subtitle': 'Kẹ́kọ̀ọ́ ṣíṣí eré, ìparí eré, ọgbọ́n àti ìpìlẹ̀.',
   'learn.category.fundamentals': 'Ìpìlẹ̀',

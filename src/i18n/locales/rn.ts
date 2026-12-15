@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Isesengura ryarangiye',
   'review.backToGame': 'Subira mu mukino',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Vyiga ichesi',
   'learn.subtitle': 'Vyiga intangiriro, iherezo, amayeri n’ibanze.',
   'learn.category.fundamentals': 'Ibanze',

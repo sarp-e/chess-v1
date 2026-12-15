@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisis salasai',
   'review.backToGame': 'Baliak ka main',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Baraja catur',
   'learn.subtitle': 'Palajari pambukaan, akhir main, taktik, jo dasar.',
   'learn.category.fundamentals': 'Dasar',

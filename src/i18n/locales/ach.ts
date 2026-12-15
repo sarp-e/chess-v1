@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Nyamo otum',
   'review.backToGame': 'Dok i tugo',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Pwonye chess',
   'learn.subtitle': 'Kwan cako, giko, tactic, ki gin matimo.',
   'learn.category.fundamentals': 'Gin matimo',

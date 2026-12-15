@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Шиңжэлгэ дүүрэбэ',
   'review.backToGame': 'Наадан руу буцаха',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Шатар hурахаб',
   'learn.subtitle': 'Эхилэлгэ, эсүүлэлгэ, тактикэ, үндэһэн мэдэсэ hураарай.',
   'learn.category.fundamentals': 'Үндэһэн',

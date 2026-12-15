@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Omotlachiaj',
   'review.backToGame': 'Xikuepa tlayotlamatilistli',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Xikmati Ajedrez',
   'learn.subtitle': 'Xikmati aperturas, finales, táctica niman tlamachtilistli.',
   'learn.category.fundamentals': 'Tlamachtilistli',

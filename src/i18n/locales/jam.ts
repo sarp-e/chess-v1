@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analysis done',
   'review.backToGame': 'Back to game',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Laan Chess',
   'learn.subtitle': 'Study openings, endgames, tactics, an di basics.',
   'learn.category.fundamentals': 'Di Basics',

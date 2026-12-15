@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisis singkamma',
   'review.backToGame': 'Mule ri pa\'main',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Pelajari catur',
   'learn.subtitle': 'Pelajari pambukaang, akhir pa\'main, taktik, na dasar.',
   'learn.category.fundamentals': 'Dasar',

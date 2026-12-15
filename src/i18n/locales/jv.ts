@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisis rampung',
   'review.backToGame': 'Bali menyang dolanan',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Sinau catur',
   'learn.subtitle': 'Sinau pambuka, pungkasan dolanan, taktik, lan dhasar.',
   'learn.category.fundamentals': 'Dhasar',

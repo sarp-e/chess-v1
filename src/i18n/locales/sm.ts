@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Ua uma le suʻesuʻega',
   'review.backToGame': 'Toe foi i le taaloga',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Aoao Chess',
   'learn.subtitle': 'Suʻesuʻe amataga, faaiuga, togafiti, ma faavae.',
   'learn.category.fundamentals': 'Faavae',

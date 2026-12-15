@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'تجزیہ مکمل',
   'review.backToGame': 'کھیل میں واپس',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'شطرنج سیکھیں',
   'learn.subtitle': 'اوپننگز، اینڈ گیمز، حکمت عملی اور بنیادی باتیں سیکھیں۔',
   'learn.category.fundamentals': 'بنیادی باتیں',

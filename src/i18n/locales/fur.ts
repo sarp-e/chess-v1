@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisi finide',
   'review.backToGame': 'Torne te partide',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Impare i scacs',
   'learn.subtitle': 'Studie vierturis, finâls, tatichis e fondaments.',
   'learn.category.fundamentals': 'Fondaments',

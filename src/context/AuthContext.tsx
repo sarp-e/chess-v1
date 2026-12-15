@@ -37,7 +37,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signUp: AuthContextValue['signUp'] = async (email, password) => {
     if (DEMO_MODE) return { error: null, needsEmailConfirm: false }
     const { data, error } = await supabase.auth.signUp({ email, password })
-    if (error) return { error: error.code ?? 'unknown', needsEmailConfirm: false }
+    if (error) {
+      console.warn('signUp failed', error)
+      return { error: error.code ?? 'unknown', needsEmailConfirm: false }
+    }
     // If email confirmation is required, Supabase returns a user but no session.
     return { error: null, needsEmailConfirm: !data.session }
   }
@@ -45,6 +48,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signIn: AuthContextValue['signIn'] = async (email, password) => {
     if (DEMO_MODE) return { error: null }
     const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) console.warn('signIn failed', error)
     return { error: error ? (error.code ?? 'unknown') : null }
   }
 

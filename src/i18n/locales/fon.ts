@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Kpɔ́n wu',
   'review.backToGame': 'Gbɔ zɔ́ ɔ',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Wlan Chess',
   'learn.subtitle': 'Wlan jɛ gɔ́, wu, nǔ ɖé kple nǔ gbɛ̌.',
   'learn.category.fundamentals': 'Nǔ Gbɛ̌',

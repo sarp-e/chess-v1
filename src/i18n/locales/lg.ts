@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Okwekenneenya kuwedde',
   'review.backToGame': 'Ddayo ku muzannyo',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Yiga Chess',
   'learn.subtitle': 'Yiga entandikwa, enkomerero, amagezi n\'emisingi.',
   'learn.category.fundamentals': 'Emisingi',

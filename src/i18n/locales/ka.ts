@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'ანალიზი დასრულდა',
   'review.backToGame': 'პარტიაში დაბრუნება',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'ისწავლე ჭადრაკი',
   'learn.subtitle': 'შეისწავლე დებიუტები, ენდშპილები, ტაქტიკა და საფუძვლები.',
   'learn.category.fundamentals': 'საფუძვლები',

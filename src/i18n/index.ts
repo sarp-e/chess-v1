@@ -26,15 +26,23 @@ export const isAvailable = (v: unknown): v is LangCode =>
 
 export const isLoaded = (lang: LangCode) => !!dicts[lang]
 
-// Resolves when the dictionary is ready. On failure (e.g. offline chunk load)
-// the language stays unloaded and the app keeps rendering English.
+const RELOAD_KEY = 'chess-locale-reload'
+
+// Resolves when the dictionary is ready. On failure the language stays unloaded
+// and the app keeps rendering English. A failed chunk usually means the tab
+// outlived a deploy, so reload once (sessionStorage flag prevents a loop).
 export async function loadLanguage(lang: LangCode): Promise<void> {
   const load = loaderFor(lang)
   if (dicts[lang] || !load) return
   try {
     dicts[lang] = await load()
   } catch {
-    // keep English
+    try {
+      if (!sessionStorage.getItem(RELOAD_KEY)) {
+        sessionStorage.setItem(RELOAD_KEY, '1')
+        location.reload()
+      }
+    } catch { /* storage blocked: keep English */ }
   }
 }
 

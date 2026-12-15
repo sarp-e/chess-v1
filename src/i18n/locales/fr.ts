@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analyse terminée',
   'review.backToGame': 'Retour à la partie',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Apprendre les échecs',
   'learn.subtitle': 'Étudiez les ouvertures, les finales, la tactique et les bases.',
   'learn.category.fundamentals': 'Bases',

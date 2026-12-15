@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analisa seuleusoe',
   'review.backToGame': 'Wôe u main',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Beuet catur',
   'learn.subtitle': 'Peuleumbaja bukaan, akhé main, taktik, dan dasar.',
   'learn.category.fundamentals': 'Dasar',

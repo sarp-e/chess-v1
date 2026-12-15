@@ -177,7 +177,7 @@ export default {
   'review.analysisComplete': 'Analyse klaor',
   'review.backToGame': 'Truuk nao \'t spel',
 
-  // Learn (interface only; lesson content stays in English)
+  // Learn
   'learn.title': 'Sjaak leren',
   'learn.subtitle': 'Studeer opening, eindspel, tactiek en basis.',
   'learn.category.fundamentals': 'Basis',
