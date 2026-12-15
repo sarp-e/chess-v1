@@ -6,6 +6,7 @@ import { DEMO_MODE, DEMO_USER } from '../lib/demo'
 interface AuthContextValue {
   user: User | null
   loading: boolean
+  // `error` is a Supabase auth error code (e.g. 'invalid_credentials'); LoginPage translates it.
   signUp: (email: string, password: string) => Promise<{ error: string | null; needsEmailConfirm: boolean }>
   signIn: (email: string, password: string) => Promise<{ error: string | null }>
   signOut: () => Promise<void>
@@ -36,7 +37,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signUp: AuthContextValue['signUp'] = async (email, password) => {
     if (DEMO_MODE) return { error: null, needsEmailConfirm: false }
     const { data, error } = await supabase.auth.signUp({ email, password })
-    if (error) return { error: error.message, needsEmailConfirm: false }
+    if (error) return { error: error.code ?? 'unknown', needsEmailConfirm: false }
     // If email confirmation is required, Supabase returns a user but no session.
     return { error: null, needsEmailConfirm: !data.session }
   }
@@ -44,7 +45,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signIn: AuthContextValue['signIn'] = async (email, password) => {
     if (DEMO_MODE) return { error: null }
     const { error } = await supabase.auth.signInWithPassword({ email, password })
-    return { error: error?.message ?? null }
+    return { error: error ? (error.code ?? 'unknown') : null }
   }
 
   const signOut = async () => {

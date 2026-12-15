@@ -15,7 +15,7 @@ const HINT_DEPTH = 15
 
 export default function PlayPage() {
   const navigate = useNavigate()
-  const { t } = useI18n()
+  const { t, dataText } = useI18n()
   const [selectedBot, setSelectedBot] = useState<Bot>(BOTS[2]) // Coach Remy default
   const [pendingBot, setPendingBot] = useState<Bot>(BOTS[2])
   const [assistLevel, setAssistLevel] = useState<AssistLevel>('assisted')
@@ -178,11 +178,11 @@ export default function PlayPage() {
                 <span className="text-2xl">{pendingBot.avatar}</span>
                 <div>
                   <div className="text-[var(--text-primary)] font-medium">{pendingBot.name}</div>
-                  <div className="text-[var(--text-muted)] text-xs">ELO {pendingBot.elo}</div>
+                  <div className="text-[var(--text-muted)] text-xs">{t('bot.elo', { n: pendingBot.elo })}</div>
                 </div>
               </div>
-              <p className="text-[var(--text-muted)] text-xs italic">"{pendingBot.tagline}"</p>
-              <p className="text-[var(--text-secondary)] text-xs mt-2">{pendingBot.bio}</p>
+              <p className="text-[var(--text-muted)] text-xs italic">"{dataText(`bot.${pendingBot.id}.tagline`, pendingBot.tagline)}"</p>
+              <p className="text-[var(--text-secondary)] text-xs mt-2">{dataText(`bot.${pendingBot.id}.bio`, pendingBot.bio)}</p>
             </div>
 
             <div>

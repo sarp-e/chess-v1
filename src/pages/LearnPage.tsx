@@ -31,7 +31,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 export default function LearnPage() {
   const { settings } = useSettings()
-  const { t } = useI18n()
+  const { t, dataText } = useI18n()
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null)
   const [sectionIndex, setSectionIndex] = useState(0)
 
@@ -56,7 +56,7 @@ export default function LearnPage() {
           <span className={`text-xs px-2 py-1 rounded border capitalize ${CATEGORY_COLORS[selectedLesson.category]}`}>
             {t(`learn.category.${selectedLesson.category}`)}
           </span>
-          <h1 className="text-[var(--text-primary)] text-2xl font-bold mt-2">{selectedLesson.title}</h1>
+          <h1 className="text-[var(--text-primary)] text-2xl font-bold mt-2">{dataText(`lesson.${selectedLesson.id}.title`, selectedLesson.title)}</h1>
           <div className="flex items-center gap-3 mt-1">
             <span className="text-[var(--warning)] text-sm">{'★'.repeat(selectedLesson.difficulty)}{'☆'.repeat(3 - selectedLesson.difficulty)}</span>
             <span className="text-[var(--text-muted)] text-xs">{t('learn.sections', { n: selectedLesson.sections.length })}</span>
@@ -79,8 +79,8 @@ export default function LearnPage() {
         {/* Section content */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div>
-            <h2 className="text-[var(--text-primary)] text-xl font-semibold mb-3">{section.heading}</h2>
-            <p className="text-[var(--text-secondary)] leading-relaxed">{section.body}</p>
+            <h2 className="text-[var(--text-primary)] text-xl font-semibold mb-3">{dataText(`lesson.${selectedLesson.id}.s${sectionIndex + 1}.heading`, section.heading)}</h2>
+            <p className="text-[var(--text-secondary)] leading-relaxed">{dataText(`lesson.${selectedLesson.id}.s${sectionIndex + 1}.body`, section.body)}</p>
           </div>
 
           {section.fen && (
@@ -98,7 +98,7 @@ export default function LearnPage() {
                 />
               </div>
               {section.caption && (
-                <p className="text-[var(--text-muted)] text-xs text-center mt-2 italic">{section.caption}</p>
+                <p className="text-[var(--text-muted)] text-xs text-center mt-2 italic">{dataText(`lesson.${selectedLesson.id}.s${sectionIndex + 1}.caption`, section.caption)}</p>
               )}
             </div>
           )}
@@ -163,9 +163,9 @@ export default function LearnPage() {
                     </span>
                   </div>
                   <h3 className="text-[var(--text-primary)] font-medium group-hover:text-[var(--accent)] transition-colors">
-                    {lesson.title}
+                    {dataText(`lesson.${lesson.id}.title`, lesson.title)}
                   </h3>
-                  <p className="text-[var(--text-muted)] text-xs mt-1 leading-relaxed">{lesson.description}</p>
+                  <p className="text-[var(--text-muted)] text-xs mt-1 leading-relaxed">{dataText(`lesson.${lesson.id}.description`, lesson.description)}</p>
                   <p className="text-[var(--text-muted)] text-xs mt-2">{t('learn.sections', { n: lesson.sections.length })}</p>
                 </button>
               ))}

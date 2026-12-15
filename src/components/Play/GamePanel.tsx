@@ -49,7 +49,7 @@ export default function GamePanel({
         <span className="text-3xl">{selectedBot.avatar}</span>
         <div>
           <div className="text-[var(--text-primary)] font-medium">{selectedBot.name}</div>
-          <div className="text-[var(--text-muted)] text-xs">ELO {selectedBot.elo}</div>
+          <div className="text-[var(--text-muted)] text-xs">{t('bot.elo', { n: selectedBot.elo })}</div>
         </div>
       </div>
 

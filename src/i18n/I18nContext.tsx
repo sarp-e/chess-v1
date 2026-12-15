@@ -12,6 +12,9 @@ interface I18nValue {
   t: (key: TKey, params?: TParams) => string
   // Shop text is looked up by stable item id; falls back to the item's English text.
   shopText: (item: ShopItem, field: 'label' | 'blurb') => string
+  // Data-file text (bots, lessons, puzzles) by stable key, e.g. `bot.${id}.bio`;
+  // falls back to the record's English text when the key does not exist.
+  dataText: (key: string, fallback: string) => string
 }
 
 const I18nContext = createContext<I18nValue | null>(null)
@@ -59,7 +62,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       const key = `shop.${item.id}.${field}` as TKey
       return translate(lang, key) === key ? item[field] : translate(lang, key)
     }
-    return { lang, t, shopText }
+    const dataText: I18nValue['dataText'] = (key, fallback) => {
+      const text = translate(lang, key as TKey)
+      return text === key ? fallback : text
+    }
+    return { lang, t, shopText, dataText }
   }, [lang])
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>

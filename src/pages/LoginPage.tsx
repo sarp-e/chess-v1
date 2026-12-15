@@ -2,6 +2,21 @@ import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useI18n } from '../i18n/I18nContext'
+import type { TKey } from '../i18n'
+
+// Supabase auth error codes -> message keys; anything else shows error.generic.
+const AUTH_ERRORS: Record<string, TKey> = {
+  invalid_credentials: 'auth.err.invalidCredentials',
+  user_already_exists: 'auth.err.userExists',
+  email_exists: 'auth.err.userExists',
+  weak_password: 'auth.err.weakPassword',
+  email_not_confirmed: 'auth.err.emailNotConfirmed',
+  email_address_invalid: 'auth.err.invalidEmail',
+  validation_failed: 'auth.err.invalidEmail',
+  over_request_rate_limit: 'auth.err.rateLimited',
+  over_email_send_rate_limit: 'auth.err.rateLimited',
+  signup_disabled: 'auth.err.signupDisabled',
+}
 
 export default function LoginPage() {
   const { signIn, signUp } = useAuth()
@@ -69,7 +84,7 @@ export default function LoginPage() {
           />
         </div>
 
-        {error && <p className="text-[var(--danger)] text-sm">{error}</p>}
+        {error && <p className="text-[var(--danger)] text-sm">{t(AUTH_ERRORS[error] ?? 'error.generic')}</p>}
         {confirmMessage && <p className="text-[var(--success)] text-sm">{t('auth.checkEmail')}</p>}
 
         <button

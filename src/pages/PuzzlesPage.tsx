@@ -9,7 +9,7 @@ import type { TKey } from '../i18n'
 type PuzzleState = 'idle' | 'playing' | 'correct' | 'incorrect' | 'complete' | 'showing-solution'
 
 export default function PuzzlesPage() {
-  const { t } = useI18n()
+  const { t, dataText } = useI18n()
   const {
     currentPuzzle, currentIndex, dailyIndex, progress,
     markCompleted, goToDaily, goToNext, goToPrev, goToIndex,
@@ -186,11 +186,11 @@ export default function PuzzlesPage() {
                   <span className="text-xs bg-[var(--success)] text-white px-2 py-0.5 rounded-full">{t('puzzles.done')}</span>
                 )}
               </div>
-              <h2 className="text-[var(--text-primary)] font-semibold">{currentPuzzle.title}</h2>
+              <h2 className="text-[var(--text-primary)] font-semibold">{dataText(`puzzle.${currentPuzzle.id}.title`, currentPuzzle.title)}</h2>
               <div className="text-[var(--warning)] text-sm mt-0.5">{stars}</div>
             </div>
-            <span className="text-xs bg-[var(--panel)] text-[var(--text-secondary)] px-2 py-1 rounded capitalize">
-              {currentPuzzle.theme.replace('-', ' ')}
+            <span className="text-xs bg-[var(--panel)] text-[var(--text-secondary)] px-2 py-1 rounded">
+              {dataText(`puzzle.theme.${currentPuzzle.theme}`, currentPuzzle.theme.replace(/-/g, ' '))}
             </span>
           </div>
           <p className="text-[var(--text-secondary)] text-xs">
@@ -269,7 +269,7 @@ export default function PuzzlesPage() {
                     pProg?.gaveUp           ? 'bg-[var(--danger-soft)] text-[var(--danger)]' :
                     'bg-[var(--panel)] text-[var(--text-secondary)] hover:bg-[var(--border)]'
                   }`}
-                  title={p.title}
+                  title={dataText(`puzzle.${p.id}.title`, p.title)}
                 >
                   {i + 1}
                 </button>

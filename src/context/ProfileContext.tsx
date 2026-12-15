@@ -47,7 +47,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     if (error) {
       if (error.code === '23505') return { error: t('username.taken') }
       if (error.code === '23514') return { error: t('username.rules') }
-      return { error: error.message }
+      return { error: t('error.generic') }
     }
     setUsernameState(newUsername)
     return { error: null }
