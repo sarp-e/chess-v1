@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useOnlineGame } from '../hooks/useOnlineGame'
 import { useWallet } from '../context/WalletContext'
+import { useI18n } from '../i18n/I18nContext'
 import ChessBoard from '../components/Board/ChessBoard'
 
 function StatusBanner({ label, sub }: { label: string; sub?: string }) {
@@ -24,6 +25,7 @@ export default function OnlineGamePage() {
 
 function OnlineGame({ gameId }: { gameId: string | undefined }) {
   const navigate = useNavigate()
+  const { t } = useI18n()
   const { user } = useAuth()
   const { awardOnlineWin } = useWallet()
   const [copied, setCopied] = useState(false)
@@ -65,7 +67,7 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
   if (status === 'loading') {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-56px)]">
-        <div className="text-[var(--text-muted)] text-sm">Loading game…</div>
+        <div className="text-[var(--text-muted)] text-sm">{t('online.loading')}</div>
       </div>
     )
   }
@@ -74,10 +76,10 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-56px)]">
         <div className="text-center space-y-2">
-          <p className="text-[var(--danger)] font-medium">Could not join game</p>
-          <p className="text-[var(--text-secondary)] text-sm">This game already has two players.</p>
+          <p className="text-[var(--danger)] font-medium">{t('online.couldNotJoin')}</p>
+          <p className="text-[var(--text-secondary)] text-sm">{t('online.full')}</p>
           <button onClick={() => navigate('/play/online')} className="text-[var(--accent)] underline text-sm block mt-3 mx-auto">
-            Back to lobby
+            {t('online.backToLobby')}
           </button>
         </div>
       </div>
@@ -88,10 +90,10 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-56px)]">
         <div className="text-center space-y-2">
-          <p className="text-[var(--danger)] font-medium">Could not load game</p>
-          <p className="text-[var(--text-secondary)] text-sm">The database may be temporarily down, or this game no longer exists.</p>
+          <p className="text-[var(--danger)] font-medium">{t('online.couldNotLoad')}</p>
+          <p className="text-[var(--text-secondary)] text-sm">{t('online.loadErrorDesc')}</p>
           <button onClick={() => navigate('/play/online')} className="text-[var(--accent)] underline text-sm block mt-3 mx-auto">
-            Back to lobby
+            {t('online.backToLobby')}
           </button>
         </div>
       </div>
@@ -100,10 +102,10 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
 
   const resultLabel = (() => {
     if (status !== 'finished' || !result) return null
-    if (result === 'draw') return "It's a draw!"
-    const winner = result === 'white' ? 'White' : 'Black'
+    if (result === 'draw') return t('online.draw')
+    const winner = result === 'white' ? t('online.whiteWins') : t('online.blackWins')
     const isMe = result === myColor
-    return `${winner} wins — ${isMe ? 'You won!' : 'You lost.'}`
+    return `${winner} — ${isMe ? t('online.youWon') : t('online.youLost')}`
   })()
 
   return (
@@ -126,29 +128,29 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
         {/* Waiting for opponent */}
         {status === 'waiting' && (
           <div className="bg-[var(--panel-alt)] rounded-xl p-4 space-y-3">
-            <div className="text-[var(--text-primary)] font-semibold text-center">Waiting for opponent</div>
-            <p className="text-[var(--text-secondary)] text-sm text-center">Share this link to invite a friend:</p>
+            <div className="text-[var(--text-primary)] font-semibold text-center">{t('online.waitingForOpponent')}</div>
+            <p className="text-[var(--text-secondary)] text-sm text-center">{t('online.shareLink')}</p>
             <button
               onClick={handleCopyLink}
               className="w-full py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium rounded-lg transition-colors"
             >
-              {copied ? 'Copied!' : 'Copy invite link'}
+              {copied ? t('online.copied') : t('online.copyLink')}
             </button>
             {code && (
               <>
-                <p className="text-[var(--text-secondary)] text-sm text-center">Or share this code:</p>
+                <p className="text-[var(--text-secondary)] text-sm text-center">{t('online.shareCode')}</p>
                 <div className="text-center text-3xl font-mono font-bold tracking-widest text-[var(--text-primary)]">{code}</div>
                 <button
                   onClick={handleCopyCode}
                   className="w-full py-2 bg-[var(--panel)] hover:bg-[var(--border)] border border-[var(--border)] text-[var(--text-primary)] text-sm font-medium rounded-lg transition-colors"
                 >
-                  {codeCopied ? 'Copied!' : 'Copy code'}
+                  {codeCopied ? t('online.copied') : t('online.copyCode')}
                 </button>
               </>
             )}
             <div className="flex items-center justify-center gap-2 text-[var(--text-muted)] text-xs">
               <span className="inline-block w-3 h-3 border-2 border-[var(--text-muted)] border-t-transparent rounded-full animate-spin" />
-              Waiting…
+              {t('online.waiting')}
             </div>
           </div>
         )}
@@ -156,27 +158,27 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
         {/* Active game info */}
         {status === 'active' && (
           <StatusBanner
-            label={isMyTurn ? 'Your turn' : "Opponent's turn"}
-            sub={myColor ? `You are ${myColor}` : undefined}
+            label={isMyTurn ? t('online.yourTurn') : t('online.opponentsTurn')}
+            sub={myColor ? t(myColor === 'white' ? 'online.youAreWhite' : 'online.youAreBlack') : undefined}
           />
         )}
 
         {/* Incoming draw offer */}
         {incomingDrawOffer && (
           <div className="bg-[var(--panel-alt)] rounded-xl p-4 space-y-3">
-            <p className="text-[var(--text-primary)] text-sm text-center font-medium">Opponent offers a draw</p>
+            <p className="text-[var(--text-primary)] text-sm text-center font-medium">{t('online.opponentOffersDraw')}</p>
             <div className="flex gap-2">
               <button
                 onClick={acceptDraw}
                 className="flex-1 py-2 bg-[var(--success)] hover:opacity-90 text-white text-sm rounded-lg transition-colors"
               >
-                Accept
+                {t('online.accept')}
               </button>
               <button
                 onClick={declineDraw}
                 className="flex-1 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors"
               >
-                Decline
+                {t('online.decline')}
               </button>
             </div>
           </div>
@@ -186,7 +188,7 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
         {status === 'finished' && resultLabel && (
           <StatusBanner
             label={resultLabel}
-            sub={tokensEarned !== null ? `+${tokensEarned} 🪙 tokens earned!` : undefined}
+            sub={tokensEarned !== null ? t('play.tokensEarned', { n: tokensEarned }) : undefined}
           />
         )}
 
@@ -195,7 +197,7 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
           confirming ? (
             <div className="bg-[var(--panel-alt)] rounded-xl p-4 space-y-3">
               <p className="text-[var(--text-primary)] text-sm text-center">
-                {confirming === 'resign' ? 'Are you sure you want to resign?' : 'Are you sure you want to offer a draw?'}
+                {confirming === 'resign' ? t('online.confirmResign') : t('online.confirmDraw')}
               </p>
               <div className="flex gap-2">
                 <button
@@ -210,13 +212,13 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
                       : 'bg-[var(--success)] hover:opacity-90'
                   }`}
                 >
-                  Yes
+                  {t('online.yes')}
                 </button>
                 <button
                   onClick={() => setConfirming(null)}
                   className="flex-1 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors"
                 >
-                  Cancel
+                  {t('online.cancel')}
                 </button>
               </div>
             </div>
@@ -227,13 +229,13 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
                 disabled={drawOfferPending || incomingDrawOffer}
                 className="flex-1 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {drawOfferPending ? 'Draw offered…' : 'Draw'}
+                {drawOfferPending ? t('online.drawOffered') : t('online.drawButton')}
               </button>
               <button
                 onClick={() => setConfirming('resign')}
                 className="flex-1 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--danger)] text-sm rounded-lg transition-colors"
               >
-                Resign
+                {t('online.resign')}
               </button>
             </div>
           )
@@ -242,20 +244,20 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
         {/* Incoming rematch offer */}
         {status === 'finished' && incomingRematchOffer && (
           <div className="bg-[var(--panel-alt)] rounded-xl p-4 space-y-3">
-            <p className="text-[var(--text-primary)] text-sm text-center font-medium">Opponent wants a rematch</p>
+            <p className="text-[var(--text-primary)] text-sm text-center font-medium">{t('online.opponentWantsRematch')}</p>
             <div className="flex gap-2">
               <button
                 onClick={acceptRematch}
                 disabled={rematchCreating}
                 className="flex-1 py-2 bg-[var(--success)] hover:opacity-90 text-white text-sm rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Accept
+                {t('online.accept')}
               </button>
               <button
                 onClick={declineRematch}
                 className="flex-1 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors"
               >
-                Decline
+                {t('online.decline')}
               </button>
             </div>
           </div>
@@ -269,19 +271,19 @@ function OnlineGame({ gameId }: { gameId: string | undefined }) {
               disabled={rematchOfferPending}
               className="w-full py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {rematchOfferPending ? 'Rematch offered…' : 'Rematch'}
+              {rematchOfferPending ? t('online.rematchOffered') : t('online.rematch')}
             </button>
             <button
               onClick={() => navigate('/review', { state: { uciMoves: moves, playerColor: myColor ?? 'white' } })}
               className="w-full py-2.5 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-primary)] font-medium rounded-lg transition-colors"
             >
-              Review Game
+              {t('online.reviewGame')}
             </button>
             <button
               onClick={() => navigate('/play/online')}
               className="w-full py-2.5 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] font-medium rounded-lg transition-colors"
             >
-              Back to lobby
+              {t('online.backToLobby')}
             </button>
           </div>
         )}

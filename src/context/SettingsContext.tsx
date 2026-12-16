@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS: Settings = {
   allowPremove: false,
   background: 'none',
   animatedPieces: false,
+  language: 'auto',
 }
 
 type SettingsAction = { type: 'UPDATE'; payload: Partial<Settings> }

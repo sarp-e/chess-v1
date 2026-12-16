@@ -276,7 +276,7 @@ export default function ChessBoard({
   }
 
   return (
-    <div className="w-full max-w-[min(80vh,100%)] mx-auto">
+    <div dir="ltr" className="w-full max-w-[min(80vh,100%)] mx-auto">
       <div className="relative">
       <Chessboard
         options={{

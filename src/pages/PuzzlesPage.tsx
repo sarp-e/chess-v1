@@ -3,10 +3,13 @@ import { Chess } from 'chess.js'
 import ChessBoard from '../components/Board/ChessBoard'
 import { usePuzzles } from '../hooks/usePuzzles'
 import { PUZZLES } from '../data/puzzles'
+import { useI18n } from '../i18n/I18nContext'
+import type { TKey } from '../i18n'
 
 type PuzzleState = 'idle' | 'playing' | 'correct' | 'incorrect' | 'complete' | 'showing-solution'
 
 export default function PuzzlesPage() {
+  const { t, dataText } = useI18n()
   const {
     currentPuzzle, currentIndex, dailyIndex, progress,
     markCompleted, goToDaily, goToNext, goToPrev, goToIndex,
@@ -17,7 +20,7 @@ export default function PuzzlesPage() {
   const [puzzleState, setPuzzleState] = useState<PuzzleState>('idle')
   const [hintUsed, setHintUsed] = useState(false)
   const [hintSquare, setHintSquare] = useState<string | null>(null)
-  const [feedback, setFeedback] = useState('')
+  const [feedback, setFeedback] = useState<TKey | ''>('')
   // Pending opponent replies / solution playback / incorrect-move resets. Cleared
   // on reset so they can't write the previous puzzle's position onto the next one.
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([])
@@ -62,11 +65,11 @@ export default function PuzzlesPage() {
 
     if (solutionDone || moveIndex + 1 >= currentPuzzle.solution.length) {
       setPuzzleState('complete')
-      setFeedback('Puzzle complete! Well done.')
+      setFeedback('puzzles.complete')
       markCompleted(currentPuzzle.id, hintUsed, false)
     } else {
       setPuzzleState('correct')
-      setFeedback('Correct! Keep going.')
+      setFeedback('puzzles.correct')
       playOpponentMove(game, moveIndex + 1)
       setMoveIndex(nextPlayerMoveIndex)
     }
@@ -92,7 +95,7 @@ export default function PuzzlesPage() {
       advanceAfterCorrectMove(game)
     } else {
       setPuzzleState('incorrect')
-      setFeedback('Incorrect — try again.')
+      setFeedback('puzzles.incorrect')
       timersRef.current.push(setTimeout(() => {
         setFen(fen)
         setPuzzleState('playing')
@@ -177,21 +180,21 @@ export default function PuzzlesPage() {
             <div>
               <div className="flex items-center gap-2 mb-1">
                 {isDailyPuzzle && (
-                  <span className="text-xs bg-[var(--accent)] text-white px-2 py-0.5 rounded-full">Daily</span>
+                  <span className="text-xs bg-[var(--accent)] text-white px-2 py-0.5 rounded-full">{t('puzzles.daily')}</span>
                 )}
                 {isCompleted && (
-                  <span className="text-xs bg-[var(--success)] text-white px-2 py-0.5 rounded-full">✓ Done</span>
+                  <span className="text-xs bg-[var(--success)] text-white px-2 py-0.5 rounded-full">{t('puzzles.done')}</span>
                 )}
               </div>
-              <h2 className="text-[var(--text-primary)] font-semibold">{currentPuzzle.title}</h2>
+              <h2 className="text-[var(--text-primary)] font-semibold">{dataText(`puzzle.${currentPuzzle.id}.title`, currentPuzzle.title)}</h2>
               <div className="text-[var(--warning)] text-sm mt-0.5">{stars}</div>
             </div>
-            <span className="text-xs bg-[var(--panel)] text-[var(--text-secondary)] px-2 py-1 rounded capitalize">
-              {currentPuzzle.theme.replace('-', ' ')}
+            <span className="text-xs bg-[var(--panel)] text-[var(--text-secondary)] px-2 py-1 rounded">
+              {dataText(`puzzle.theme.${currentPuzzle.theme}`, currentPuzzle.theme.replace(/-/g, ' '))}
             </span>
           </div>
           <p className="text-[var(--text-secondary)] text-xs">
-            {currentPuzzle.playerColor === 'w' ? 'White' : 'Black'} to move
+            {currentPuzzle.playerColor === 'w' ? t('puzzles.whiteToMove') : t('puzzles.blackToMove')}
           </p>
         </div>
 
@@ -203,7 +206,7 @@ export default function PuzzlesPage() {
             puzzleState === 'incorrect' ? 'bg-[var(--danger-soft)] text-[var(--danger)]' :
             'bg-[var(--panel-alt)] text-[var(--text-secondary)]'
           }`}>
-            {feedback}
+            {t(feedback)}
           </div>
         )}
 
@@ -214,7 +217,7 @@ export default function PuzzlesPage() {
             disabled={puzzleState === 'complete' || puzzleState === 'showing-solution' || transient}
             className="w-full py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] disabled:opacity-40 text-[var(--text-secondary)] text-sm rounded-lg transition-colors"
           >
-            Show Hint
+            {t('puzzles.showHint')}
           </button>
         ) : (
           <button
@@ -222,7 +225,7 @@ export default function PuzzlesPage() {
             disabled={puzzleState === 'complete' || puzzleState === 'showing-solution' || transient}
             className="w-full py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] disabled:opacity-40 text-[var(--text-secondary)] text-sm rounded-lg transition-colors"
           >
-            Show Answer
+            {t('puzzles.showAnswer')}
           </button>
         )}
 
@@ -233,26 +236,26 @@ export default function PuzzlesPage() {
             disabled={transient}
             className="w-full py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] disabled:opacity-40 text-[var(--text-muted)] text-sm rounded-lg transition-colors"
           >
-            Show Solution
+            {t('puzzles.showSolution')}
           </button>
         )}
 
         {/* Navigation */}
         <div className="flex gap-2">
           <button onClick={goToPrev} className="flex-1 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors">
-            ← Prev
+            {t('puzzles.prev')}
           </button>
           <button onClick={goToDaily} className="px-3 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-xs rounded-lg transition-colors whitespace-nowrap">
-            Today's
+            {t('puzzles.today')}
           </button>
           <button onClick={goToNext} className="flex-1 py-2 bg-[var(--panel-alt)] hover:bg-[var(--border)] text-[var(--text-secondary)] text-sm rounded-lg transition-colors">
-            Next →
+            {t('puzzles.next')}
           </button>
         </div>
 
         {/* Puzzle list */}
         <div className="bg-[var(--panel-alt)] rounded-xl p-3">
-          <div className="text-[var(--text-muted)] text-xs mb-2">All Puzzles</div>
+          <div className="text-[var(--text-muted)] text-xs mb-2">{t('puzzles.all')}</div>
           <div className="grid grid-cols-5 gap-1 max-h-64 overflow-y-auto">
             {PUZZLES.map((p, i) => {
               const pProg = progress[p.id]
@@ -266,7 +269,7 @@ export default function PuzzlesPage() {
                     pProg?.gaveUp           ? 'bg-[var(--danger-soft)] text-[var(--danger)]' :
                     'bg-[var(--panel)] text-[var(--text-secondary)] hover:bg-[var(--border)]'
                   }`}
-                  title={p.title}
+                  title={dataText(`puzzle.${p.id}.title`, p.title)}
                 >
                   {i + 1}
                 </button>

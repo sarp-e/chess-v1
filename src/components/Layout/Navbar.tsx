@@ -4,23 +4,26 @@ import { useSettings } from '../../context/SettingsContext'
 import { useAuth } from '../../context/AuthContext'
 import { useProfile } from '../../context/ProfileContext'
 import { useWallet } from '../../context/WalletContext'
+import { useI18n } from '../../i18n/I18nContext'
+import { AVAILABLE_LANGUAGES, LANGUAGES, isAvailable, type LangCode } from '../../i18n'
 import { ANIMATED_PIECES_ITEM_ID, isFreeItem, shopItemFor, shopItemsOfType } from '../../data/shop'
 import type { BackgroundId, ColorTheme } from '../../types'
 
 const USERNAME_PATTERN = /^[A-Za-z0-9_]+( [A-Za-z0-9_]+)*$/
 
-const THEMES: { id: ColorTheme; label: string; light: string; dark: string }[] = [
-  { id: 'walnut',              label: 'Walnut',        light: '#f0d9b5', dark: '#b58863' },
-  { id: 'slate-mono',         label: 'Slate Mono',    light: '#eaeaea', dark: '#9a9a9a' },
-  { id: 'championship-green', label: 'Championship',  light: '#eeeed2', dark: '#6f9a4c' },
-  { id: 'forest',             label: 'Forest',        light: '#e5dcc3', dark: '#7c8f5a' },
-  { id: 'ocean',              label: 'Ocean',         light: '#e2eef0', dark: '#4d8a97' },
+const THEMES: { id: ColorTheme; light: string; dark: string }[] = [
+  { id: 'walnut',              light: '#f0d9b5', dark: '#b58863' },
+  { id: 'slate-mono',         light: '#eaeaea', dark: '#9a9a9a' },
+  { id: 'championship-green', light: '#eeeed2', dark: '#6f9a4c' },
+  { id: 'forest',             light: '#e5dcc3', dark: '#7c8f5a' },
+  { id: 'ocean',              light: '#e2eef0', dark: '#4d8a97' },
 ]
 
 export default function Navbar() {
   const location = useLocation()
   const navigate = useNavigate()
   const { settings, updateSettings } = useSettings()
+  const { t, shopText } = useI18n()
   const { user, signOut } = useAuth()
   const { username, setUsername } = useProfile()
   const { tokensLabel, isUnlocked } = useWallet()
@@ -58,7 +61,7 @@ export default function Navbar() {
   const handleSaveUsername = async () => {
     const trimmed = usernameInput.trim()
     if (trimmed.length < 3 || trimmed.length > 20 || !USERNAME_PATTERN.test(trimmed)) {
-      setUsernameError('3-20 characters: letters, numbers, underscore, single spaces.')
+      setUsernameError(t('username.invalid'))
       return
     }
     setSavingUsername(true)
@@ -66,6 +69,11 @@ export default function Navbar() {
     setSavingUsername(false)
     if (error) setUsernameError(error)
     else setUsernameOpen(false)
+  }
+
+  const themeLabel = (id: ColorTheme) => {
+    const item = shopItemFor('colorTheme', id)
+    return item ? shopText(item, 'label') : t('theme.walnut')
   }
 
   const navLink = (to: string, label: string, exact = false) => {
@@ -91,11 +99,11 @@ export default function Navbar() {
           ♟ Chess
         </Link>
         <div className="flex items-center gap-1">
-          {navLink('/play', 'Play', true)}
-          {navLink('/play/online', 'Online')}
-          {navLink('/shop', 'Shop')}
-          {navLink('/puzzles', 'Puzzles')}
-          {navLink('/learn', 'Learn')}
+          {navLink('/play', t('nav.play'), true)}
+          {navLink('/play/online', t('nav.online'))}
+          {navLink('/shop', t('nav.shop'))}
+          {navLink('/puzzles', t('nav.puzzles'))}
+          {navLink('/learn', t('nav.learn'))}
         </div>
       </div>
 
@@ -105,7 +113,7 @@ export default function Navbar() {
             <Link
               to="/shop"
               className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-medium transition-colors"
-              title="Tokens — win games to earn more, spend them in the Shop"
+              title={t('nav.tokensTitle')}
             >
               🪙 {tokensLabel}
             </Link>
@@ -113,25 +121,25 @@ export default function Navbar() {
               onClick={openUsernameEditor}
               className="text-[var(--text-muted)] hover:text-[var(--text-primary)] text-xs hidden sm:inline transition-colors"
             >
-              {username ?? 'Set username'}
+              {username ?? t('nav.setUsername')}
             </button>
             <button
               onClick={() => signOut().then(() => navigate('/play'))}
               className="px-3 py-1.5 rounded text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--overlay)] transition-colors"
             >
-              Sign out
+              {t('nav.signOut')}
             </button>
 
             {usernameOpen && (
               <>
                 <div className="fixed inset-0" onClick={() => setUsernameOpen(false)} />
-                <div className="absolute right-0 top-9 bg-[var(--panel)] border border-[var(--border)] rounded-lg p-4 w-64 shadow-xl">
-                  <h3 className="text-[var(--text-primary)] font-medium mb-3 text-sm">Username</h3>
+                <div className="absolute end-0 top-9 bg-[var(--panel)] border border-[var(--border)] rounded-lg p-4 w-64 shadow-xl">
+                  <h3 className="text-[var(--text-primary)] font-medium mb-3 text-sm">{t('username.title')}</h3>
                   <input
                     type="text"
                     value={usernameInput}
                     onChange={e => setUsernameInput(e.target.value)}
-                    placeholder="Username"
+                    placeholder={t('username.placeholder')}
                     className="w-full px-3 py-2 bg-[var(--panel-alt)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent)]"
                   />
                   {usernameError && <p className="text-[var(--danger)] text-xs mt-2">{usernameError}</p>}
@@ -140,21 +148,22 @@ export default function Navbar() {
                     disabled={savingUsername}
                     className="w-full mt-3 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-50"
                   >
-                    {savingUsername ? 'Saving…' : 'Save'}
+                    {savingUsername ? t('username.saving') : t('username.save')}
                   </button>
                 </div>
               </>
             )}
           </div>
         ) : (
-          navLink('/login', 'Sign in')
+          navLink('/login', t('nav.signIn'))
         )}
 
         <div className="relative">
           <button
             onClick={() => setSettingsOpen(o => !o)}
             className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] p-1.5 rounded hover:bg-[var(--overlay)] transition-colors"
-            title="Settings"
+            title={t('settings.title')}
+            aria-label={t('settings.title')}
           >
             ⚙️
           </button>
@@ -162,22 +171,39 @@ export default function Navbar() {
           {settingsOpen && (
             <>
               <div className="fixed inset-0" onClick={() => setSettingsOpen(false)} />
-              <div className="absolute right-0 top-9 bg-[var(--panel)] border border-[var(--border)] rounded-lg p-4 w-64 shadow-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto">
-                <h3 className="text-[var(--text-primary)] font-medium mb-3 text-sm">Settings</h3>
+              <div className="absolute end-0 top-9 bg-[var(--panel)] border border-[var(--border)] rounded-lg p-4 w-64 shadow-xl max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+                <h3 className="text-[var(--text-primary)] font-medium mb-3 text-sm">{t('settings.title')}</h3>
 
                 <div className="space-y-4">
+                  {/* Language: Auto follows the device language */}
+                  <div>
+                    <label htmlFor="language-select" className="text-[var(--text-muted)] text-xs mb-1.5 block">{t('settings.language')}</label>
+                    <select
+                      id="language-select"
+                      value={isAvailable(settings.language) ? settings.language : 'auto'}
+                      onChange={e => updateSettings({ language: e.target.value as 'auto' | LangCode })}
+                      className="w-full py-1 px-2 text-xs rounded bg-[var(--panel-alt)] text-[var(--text-secondary)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent)]"
+                    >
+                      <option value="auto">{t('settings.languageAuto')}</option>
+                      {AVAILABLE_LANGUAGES.map(code => (
+                        <option key={code} value={code}>{LANGUAGES[code].name}</option>
+                      ))}
+                    </select>
+                  </div>
+
                   {/* Theme swatches */}
                   <div>
-                    <label className="text-[var(--text-muted)] text-xs mb-1.5 block">Theme</label>
+                    <label className="text-[var(--text-muted)] text-xs mb-1.5 block">{t('settings.theme')}</label>
                     <div className="grid grid-cols-5 gap-1.5">
                       {THEMES.map(t => {
                         const item = shopItemFor('colorTheme', t.id)
                         const locked = item && !isFreeItem('colorTheme', t.id) && !isUnlocked(item.id)
+                        const label = themeLabel(t.id)
                         return (
                           <button
                             key={t.id}
                             onClick={() => handleSelectCustomization('colorTheme', t.id)}
-                            title={locked ? `${t.label} — ${item!.price} 🪙` : t.label}
+                            title={locked ? `${label} — ${item!.price} 🪙` : label}
                             className={`relative aspect-square rounded-md border-2 transition-colors ${
                               settings.colorTheme === t.id
                                 ? 'border-[var(--accent)]'
@@ -195,25 +221,25 @@ export default function Navbar() {
                       })}
                     </div>
                     <div className="text-[var(--text-muted)] text-xs mt-1 text-center">
-                      {THEMES.find(t => t.id === settings.colorTheme)?.label}
+                      {themeLabel(settings.colorTheme)}
                     </div>
                   </div>
 
                   {/* Appearance: system / light / dark */}
                   <div>
-                    <label className="text-[var(--text-muted)] text-xs mb-1.5 block">Appearance</label>
+                    <label className="text-[var(--text-muted)] text-xs mb-1.5 block">{t('settings.appearance')}</label>
                     <div className="flex gap-1">
                       {(['system', 'light', 'dark'] as const).map(mode => (
                         <button
                           key={mode}
                           onClick={() => updateSettings({ colorMode: mode })}
-                          className={`flex-1 py-1 text-xs rounded capitalize transition-colors ${
+                          className={`flex-1 py-1 text-xs rounded transition-colors ${
                             settings.colorMode === mode
                               ? 'bg-[var(--accent)] text-white'
                               : 'bg-[var(--panel-alt)] text-[var(--text-secondary)] hover:bg-[var(--border)]'
                           }`}
                         >
-                          {mode}
+                          {t(`settings.mode.${mode}`)}
                         </button>
                       ))}
                     </div>
@@ -221,7 +247,7 @@ export default function Navbar() {
 
                   {/* Piece set */}
                   <div>
-                    <label className="text-[var(--text-muted)] text-xs mb-1.5 block">Piece Set</label>
+                    <label className="text-[var(--text-muted)] text-xs mb-1.5 block">{t('settings.pieceSet')}</label>
                     <div className="grid grid-cols-2 gap-1">
                       {(['cburnett', 'modern', 'outlined', 'sculpted', 'glass', 'bauhaus', 'line'] as const).map(set => {
                         const item = shopItemFor('pieceSet', set)
@@ -230,14 +256,14 @@ export default function Navbar() {
                           <button
                             key={set}
                             onClick={() => handleSelectCustomization('pieceSet', set)}
-                            title={locked ? `${item!.label} — ${item!.price} 🪙` : undefined}
+                            title={locked ? `${shopText(item!, 'label')} — ${item!.price} 🪙` : undefined}
                             className={`py-1 text-xs rounded capitalize truncate transition-colors ${
                               settings.pieceSet === set
                                 ? 'bg-[var(--accent)] text-white'
                                 : 'bg-[var(--panel-alt)] text-[var(--text-secondary)] hover:bg-[var(--border)]'
                             }`}
                           >
-                            {set}{locked ? ` 🔒${item!.price}` : ''}
+                            {item ? shopText(item, 'label') : set}{locked ? ` 🔒${item!.price}` : ''}
                           </button>
                         )
                       })}
@@ -246,7 +272,7 @@ export default function Navbar() {
 
                   {/* Background — switch between owned backgrounds; buy in the Shop */}
                   <div>
-                    <label className="text-[var(--text-muted)] text-xs mb-1.5 block">Background</label>
+                    <label className="text-[var(--text-muted)] text-xs mb-1.5 block">{t('settings.background')}</label>
                     <select
                       value={settings.background.startsWith('custom:') ? '__custom' : settings.background}
                       onChange={e => {
@@ -256,23 +282,23 @@ export default function Navbar() {
                       }}
                       className="w-full py-1 px-2 text-xs rounded bg-[var(--panel-alt)] text-[var(--text-secondary)] border border-[var(--border)] focus:outline-none focus:border-[var(--accent)]"
                     >
-                      <option value="none">None</option>
+                      <option value="none">{t('settings.backgroundNone')}</option>
                       {shopItemsOfType('background')
                         .filter(item => isUnlocked(item.id))
                         .map(item => (
-                          <option key={item.id} value={item.value}>{item.label}</option>
+                          <option key={item.id} value={item.value}>{shopText(item, 'label')}</option>
                         ))}
-                      {settings.background.startsWith('custom:') && <option value="__custom">Custom image</option>}
-                      <option value="__shop">Get more in Shop…</option>
+                      {settings.background.startsWith('custom:') && <option value="__custom">{t('settings.backgroundCustom')}</option>}
+                      <option value="__shop">{t('settings.backgroundGetMore')}</option>
                     </select>
                   </div>
 
                   {/* Show legal moves */}
                   <div className="flex items-center justify-between">
-                    <label className="text-[var(--text-muted)] text-xs">Show Legal Moves</label>
+                    <label className="text-[var(--text-muted)] text-xs">{t('settings.showLegalMoves')}</label>
                     <button
                       onClick={() => updateSettings({ showLegalMoves: !settings.showLegalMoves })}
-                      className={`w-10 h-5 rounded-full transition-colors relative ${
+                      className={`w-10 h-5 shrink-0 rounded-full transition-colors relative ${
                         settings.showLegalMoves ? 'bg-[var(--accent)]' : 'bg-[var(--panel-alt)]'
                       }`}
                     >
@@ -286,11 +312,11 @@ export default function Navbar() {
 
                   {/* Animated Pieces bundle — toggle once owned (or if already equipped, e.g. after sign-out); locked sends you to the Shop */}
                   <div className="flex items-center justify-between">
-                    <label className="text-[var(--text-muted)] text-xs">Animated Pieces</label>
+                    <label className="text-[var(--text-muted)] text-xs">{t('settings.animatedPieces')}</label>
                     {isUnlocked(ANIMATED_PIECES_ITEM_ID) || settings.animatedPieces ? (
                       <button
                         onClick={() => updateSettings(settings.animatedPieces ? { animatedPieces: false } : { animatedPieces: true, pieceSet: 'cburnett' })}
-                        className={`w-10 h-5 rounded-full transition-colors relative ${
+                        className={`w-10 h-5 shrink-0 rounded-full transition-colors relative ${
                           settings.animatedPieces ? 'bg-[var(--accent)]' : 'bg-[var(--panel-alt)]'
                         }`}
                       >
@@ -303,7 +329,7 @@ export default function Navbar() {
                     ) : (
                       <button
                         onClick={() => { setSettingsOpen(false); navigate('/shop') }}
-                        title={`Animated Pieces — ${shopItemFor('animation', 'pieces')?.price} 🪙`}
+                        title={`${t('settings.animatedPieces')} — ${shopItemFor('animation', 'pieces')?.price} 🪙`}
                         className="px-2 py-0.5 text-xs rounded bg-[var(--panel-alt)] text-[var(--text-secondary)] hover:bg-[var(--border)] transition-colors"
                       >
                         🔒{shopItemFor('animation', 'pieces')?.price}
@@ -313,10 +339,10 @@ export default function Navbar() {
 
                   {/* Allow premoves */}
                   <div className="flex items-center justify-between">
-                    <label className="text-[var(--text-muted)] text-xs">Allow Premoves</label>
+                    <label className="text-[var(--text-muted)] text-xs">{t('settings.allowPremoves')}</label>
                     <button
                       onClick={() => updateSettings({ allowPremove: !settings.allowPremove })}
-                      className={`w-10 h-5 rounded-full transition-colors relative ${
+                      className={`w-10 h-5 shrink-0 rounded-full transition-colors relative ${
                         settings.allowPremove ? 'bg-[var(--accent)]' : 'bg-[var(--panel-alt)]'
                       }`}
                     >
